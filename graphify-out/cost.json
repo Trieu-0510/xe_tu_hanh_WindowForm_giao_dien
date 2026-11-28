@@ -1,0 +1,69 @@
+{
+  "runs": [
+    {
+      "date": "2026-11-27T17:12:58.146107+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated": false,
+      "files": 3
+    },
+    {
+      "date": "2026-11-27T17:38:21.984766+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 5,
+      "mode": "code-only-update"
+    },
+    {
+      "date": "2026-11-27T18:11:25.447724+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 8,
+      "mode": "code-update-cached-documents"
+    },
+    {
+      "date": "2026-11-27T18:49:39.885749+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 11,
+      "mode": "code-only-camera-update"
+    },
+    {
+      "date": "2026-11-27T19:00:00.011434+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 11,
+      "mode": "phone-sign-fix-code-update"
+    },
+    {
+      "date": "2026-11-27T19:15:19.511682+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 11,
+      "mode": "auto-reconnect-code-update"
+    },
+    {
+      "date": "2026-11-27T19:32:16.638874+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 11,
+      "mode": "comments-and-wifi-fallback-update"
+    },
+    {
+      "date": "2026-11-27T20:10:55.496058+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 11,
+      "mode": "transient-http-recovery-code-update"
+    },
+    {
+      "date": "2026-11-27T21:08:58.178819+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 11,
+      "mode": "yaml-settings-and-dedicated-button-handlers"
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

@@ -1,0 +1,32 @@
+NHAN DIEN 5 BIEN BAO TU WEBCAM
+
+1. Mo WinForms moi. Webcam mac dinh la camera 0, hien trong khung camera cu.
+2. F6 hoac bam dong trang thai camera: bat/tat webcam. F7: doi camera 0/1/2.
+3. Mo tung file SVG trong assets/signs tren dien thoai/man hinh khac, hoac in thanh the.
+   Chi dua mot bien vao webcam moi lan; khong dua ca bang nhieu mui ten.
+4. Ket noi ESP32 qua IP roi chon AUTO. Mui ten phai on dinh it nhat 3 khung hinh va 200 ms.
+   STOP duoc chap nhan ngay. Khong co bien ro, bien mau thuan hoac mat hinh: gui dung xe.
+5. SPACE/nut DUNG, mat focus, camera loi va ESP32 failsafe se huy quyen chay AUTO.
+   Chon lai AUTO khi muon cho phep xe chay tiep.
+6. Cac nut Test 5 bien chi xem ten mau, khong gui lenh dieu khien AUTO.
+
+Day la xu ly anh co dien (mau, hinh dang, so khop mui ten), khong can model AI,
+API tra phi hay cloud. Anh chi duoc xu ly trong RAM tren laptop.
+So 'khop' la diem so khop hinh dang, khong phai xac suat AI hay do chinh xac da do.
+
+Pham vi: STOP do bat giac; mui ten trang tren bien xanh hinh tron, giong the mau.
+Can bien ro, gan chinh dien, du sang, khong bi che. Bien nho, meo goc lon,
+nguoc sang hoac mau khac co the khong nhan. Chua danh gia do chinh xac tren du lieu thuc.
+Model AI huan luyen voi du lieu rieng la huong nang cap neu can nhan o nhieu goc/do sang.
+
+Thu vien: OpenCvSharp4.Windows 4.13.0.20261107.
+Tai lieu: https://shimat.github.io/opencvsharp/articles/guides/video-io.html
+Kiem tra: 131 HTTP/PWM/UI/camera checks; webcam laptop da lay duoc khung 640x480.
+Chua kiem tra tu hanh tren xe that.
+Cap nhat: da them bien re trai/phai than dai, goc bo tron tren dien thoai;
+phuc hoi vung bien khi than mui ten cham mep xanh; loai net gap khuc khong co dau mui ten.
+Neu dang chon AUTO, ket noi lai thanh cong se tu cho phep AUTO, cho bien moi on dinh roi moi chay. Khong can doi MANUAL/AUTO.
+
+Sua reconnect AUTO: ngat ket noi van gui dung va xoa ket qua cu; ket noi lai chi khoi phuc AUTO neu che do dang chon la AUTO. Khung hinh truoc luc ket noi bi bo qua. MANUAL van la MANUAL.
+
+HTTP: request thong thuong timeout 450 ms, heartbeat 250 ms, watchdog ESP32 van 800 ms. Neu mang giat ngan, WinForms huy lenh chay, chi thu dung + doc trang thai toi da 3 lan. Phuc hoi duoc thi giu ket noi nhung xe van dung; bam nut lai hoac AUTO de chay lai. Khong lap lai lenh di chuyen cu. Mat mang dai van ngat ket noi.

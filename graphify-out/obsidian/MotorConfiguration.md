@@ -1,0 +1,17 @@
+---
+source_file: "D:\XETUHANHNHOM12\AppConfiguration.cs"
+type: "code"
+community: "Validated YAML Settings"
+location: "L68"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Validated_YAML_Settings
+---
+
+# MotorConfiguration
+
+## Connections
+- [[AppConfiguration.cs]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Validated_YAML_Settings

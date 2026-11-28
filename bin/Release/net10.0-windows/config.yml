@@ -1,0 +1,21 @@
+# Cau hinh WinForms. IP, PWM va camera duoc luu lai khi thay doi tren ung dung.
+connection:
+  esp32_url: "http://10.197.59.177/"
+  request_timeout_ms: 450
+  heartbeat_interval_ms: 250
+  status_interval_ms: 1000
+  recovery_attempts: 3
+  recovery_backoff_ms: 150
+camera:
+  index: 0
+  width: 640
+  height: 480
+  fps: 15
+  poll_interval_ms: 100
+motor:
+  pwm_min_percent: 40
+  pwm_max_percent: 100
+  pwm_percent: 85
+recognition:
+  stable_frames: 3
+  stable_duration_ms: 200

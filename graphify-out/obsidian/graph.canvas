@@ -1,0 +1,2598 @@
+{
+  "nodes": [
+    {
+      "id": "g0",
+      "type": "group",
+      "label": "Dedicated Button Handlers",
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 1020,
+      "color": "1"
+    },
+    {
+      "id": "n_form1_form1_btnbackward_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnBackward_Click().md",
+      "x": 20,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnbackward_mousecapturechanged",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnBackward_MouseCaptureChanged().md",
+      "x": 220,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnbackward_mousedown",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnBackward_MouseDown().md",
+      "x": 420,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnbackward_mouseup",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnBackward_MouseUp().md",
+      "x": 20,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnconnect_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnConnect_Click().md",
+      "x": 220,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnforward_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnForward_Click().md",
+      "x": 420,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnforward_mousecapturechanged",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnForward_MouseCaptureChanged().md",
+      "x": 20,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnforward_mousedown",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnForward_MouseDown().md",
+      "x": 220,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnforward_mouseup",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnForward_MouseUp().md",
+      "x": 420,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnleft_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnLeft_Click().md",
+      "x": 20,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnleft_mousecapturechanged",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnLeft_MouseCaptureChanged().md",
+      "x": 220,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnleft_mousedown",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnLeft_MouseDown().md",
+      "x": 420,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnleft_mouseup",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnLeft_MouseUp().md",
+      "x": 20,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnright_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnRight_Click().md",
+      "x": 220,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnright_mousecapturechanged",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnRight_MouseCaptureChanged().md",
+      "x": 420,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnright_mousedown",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnRight_MouseDown().md",
+      "x": 20,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnright_mouseup",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnRight_MouseUp().md",
+      "x": 220,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnstop_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnStop_Click().md",
+      "x": 420,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_onkeyup",
+      "type": "file",
+      "file": "graphify/obsidian/.OnKeyUp().md",
+      "x": 20,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_piccamerafeed_paint",
+      "type": "file",
+      "file": "graphify/obsidian/.PicCameraFeed_Paint().md",
+      "x": 220,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_piclogo_paint",
+      "type": "file",
+      "file": "graphify/obsidian/.PicLogo_Paint().md",
+      "x": 420,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_processcmdkey",
+      "type": "file",
+      "file": "graphify/obsidian/.ProcessCmdKey().md",
+      "x": 20,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_sendmotorcommand",
+      "type": "file",
+      "file": "graphify/obsidian/.SendMotorCommand().md",
+      "x": 220,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_trkpwmspeed_scroll",
+      "type": "file",
+      "file": "graphify/obsidian/.TrkPwmSpeed_Scroll().md",
+      "x": 420,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1",
+      "type": "file",
+      "file": "graphify/obsidian/Form1_2.md",
+      "x": 20,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g1",
+      "type": "group",
+      "label": "Configured HTTP Lifecycle",
+      "x": 1180,
+      "y": 0,
+      "width": 1100,
+      "height": 920,
+      "color": "2"
+    },
+    {
+      "id": "n_form1_http_form1_applyvehiclestatus",
+      "type": "file",
+      "file": "graphify/obsidian/.ApplyVehicleStatus().md",
+      "x": 1200,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_connecthttpasync",
+      "type": "file",
+      "file": "graphify/obsidian/.ConnectHttpAsync().md",
+      "x": 1400,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_disconnecthttpasync",
+      "type": "file",
+      "file": "graphify/obsidian/.DisconnectHttpAsync().md",
+      "x": 1600,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_flushlatestcommandasync",
+      "type": "file",
+      "file": "graphify/obsidian/.FlushLatestCommandAsync().md",
+      "x": 1200,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_flushlatestspeedasync",
+      "type": "file",
+      "file": "graphify/obsidian/.FlushLatestSpeedAsync().md",
+      "x": 1400,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_handlehttpfailureasync",
+      "type": "file",
+      "file": "graphify/obsidian/.HandleHttpFailureAsync().md",
+      "x": 1600,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_httptimer_tick",
+      "type": "file",
+      "file": "graphify/obsidian/.HttpTimer_Tick().md",
+      "x": 1200,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_initializehttpcontrol",
+      "type": "file",
+      "file": "graphify/obsidian/.InitializeHttpControl().md",
+      "x": 1400,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_ondeactivate",
+      "type": "file",
+      "file": "graphify/obsidian/.OnDeactivate().md",
+      "x": 1600,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_onformclosed",
+      "type": "file",
+      "file": "graphify/obsidian/.OnFormClosed().md",
+      "x": 1200,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_onformclosing",
+      "type": "file",
+      "file": "graphify/obsidian/.OnFormClosing().md",
+      "x": 1400,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_pollvehiclestatusasync",
+      "type": "file",
+      "file": "graphify/obsidian/.PollVehicleStatusAsync().md",
+      "x": 1600,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_pumphttpasync",
+      "type": "file",
+      "file": "graphify/obsidian/.PumpHttpAsync().md",
+      "x": 1200,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_queuespeedchange",
+      "type": "file",
+      "file": "graphify/obsidian/.QueueSpeedChange().md",
+      "x": 1400,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_restorestoppedhttpsession",
+      "type": "file",
+      "file": "graphify/obsidian/.RestoreStoppedHttpSession().md",
+      "x": 1600,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_savevehicleaddress",
+      "type": "file",
+      "file": "graphify/obsidian/.SaveVehicleAddress().md",
+      "x": 1200,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_sendheartbeatasync",
+      "type": "file",
+      "file": "graphify/obsidian/.SendHeartbeatAsync().md",
+      "x": 1400,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_starthttppump",
+      "type": "file",
+      "file": "graphify/obsidian/.StartHttpPump().md",
+      "x": 1600,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_togglehttpconnectionasync",
+      "type": "file",
+      "file": "graphify/obsidian/.ToggleHttpConnectionAsync().md",
+      "x": 1200,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_tryrecoverhttpasync",
+      "type": "file",
+      "file": "graphify/obsidian/.TryRecoverHttpAsync().md",
+      "x": 1400,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1_updatehttpconnectioncontrols",
+      "type": "file",
+      "file": "graphify/obsidian/.UpdateHttpConnectionControls().md",
+      "x": 1600,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http_form1",
+      "type": "file",
+      "file": "graphify/obsidian/Form1_4.md",
+      "x": 1200,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_http",
+      "type": "file",
+      "file": "graphify/obsidian/Form1.Http.cs.md",
+      "x": 1400,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g2",
+      "type": "group",
+      "label": "Local Sign Recognition",
+      "x": 2360,
+      "y": 0,
+      "width": 880,
+      "height": 720,
+      "color": "3"
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_contours",
+      "type": "file",
+      "file": "graphify/obsidian/.Contours().md",
+      "x": 2380,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_detect",
+      "type": "file",
+      "file": "graphify/obsidian/.Detect().md",
+      "x": 2580,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_detectarrow",
+      "type": "file",
+      "file": "graphify/obsidian/.DetectArrow().md",
+      "x": 2780,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_detectstop",
+      "type": "file",
+      "file": "graphify/obsidian/.DetectStop().md",
+      "x": 2380,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_dispose",
+      "type": "file",
+      "file": "graphify/obsidian/.Dispose()_1.md",
+      "x": 2580,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_drawlongturn",
+      "type": "file",
+      "file": "graphify/obsidian/.DrawLongTurn().md",
+      "x": 2780,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_drawsymbol",
+      "type": "file",
+      "file": "graphify/obsidian/.DrawSymbol().md",
+      "x": 2380,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_extractwhite",
+      "type": "file",
+      "file": "graphify/obsidian/.ExtractWhite().md",
+      "x": 2580,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_normalizesymbol",
+      "type": "file",
+      "file": "graphify/obsidian/.NormalizeSymbol().md",
+      "x": 2780,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_signstabilitygate_observe",
+      "type": "file",
+      "file": "graphify/obsidian/.Observe().md",
+      "x": 2380,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_proportional",
+      "type": "file",
+      "file": "graphify/obsidian/.Proportional().md",
+      "x": 2580,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_signstabilitygate_reset",
+      "type": "file",
+      "file": "graphify/obsidian/.Reset().md",
+      "x": 2780,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector_templatescore",
+      "type": "file",
+      "file": "graphify/obsidian/.TemplateScore().md",
+      "x": 2380,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_signstabilitygate",
+      "type": "file",
+      "file": "graphify/obsidian/SignStabilityGate.md",
+      "x": 2580,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector_trafficsigndetector",
+      "type": "file",
+      "file": "graphify/obsidian/TrafficSignDetector.md",
+      "x": 2780,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_trafficsigndetector",
+      "type": "file",
+      "file": "graphify/obsidian/TrafficSignDetector.cs.md",
+      "x": 2380,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g3",
+      "type": "group",
+      "label": "Configured Webcam And AUTO",
+      "x": 3320,
+      "y": 0,
+      "width": 880,
+      "height": 620,
+      "color": "4"
+    },
+    {
+      "id": "n_form1_camera_form1_applycameraframe",
+      "type": "file",
+      "file": "graphify/obsidian/.ApplyCameraFrame().md",
+      "x": 3340,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_armselectedcameraauto",
+      "type": "file",
+      "file": "graphify/obsidian/.ArmSelectedCameraAuto().md",
+      "x": 3540,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_camerastatus_click",
+      "type": "file",
+      "file": "graphify/obsidian/.CameraStatus_Click().md",
+      "x": 3740,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_cameratimer_tick",
+      "type": "file",
+      "file": "graphify/obsidian/.CameraTimer_Tick().md",
+      "x": 3340,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_cameraunavailable",
+      "type": "file",
+      "file": "graphify/obsidian/.CameraUnavailable().md",
+      "x": 3540,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_disarmcameraauto",
+      "type": "file",
+      "file": "graphify/obsidian/.DisarmCameraAuto().md",
+      "x": 3740,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_initializecameraview",
+      "type": "file",
+      "file": "graphify/obsidian/.InitializeCameraView().md",
+      "x": 3340,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_observecamerasign",
+      "type": "file",
+      "file": "graphify/obsidian/.ObserveCameraSign().md",
+      "x": 3540,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_onshown",
+      "type": "file",
+      "file": "graphify/obsidian/.OnShown().md",
+      "x": 3740,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_stopcameraasync",
+      "type": "file",
+      "file": "graphify/obsidian/.StopCameraAsync().md",
+      "x": 3340,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1_togglecameraasync",
+      "type": "file",
+      "file": "graphify/obsidian/.ToggleCameraAsync().md",
+      "x": 3540,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera_form1",
+      "type": "file",
+      "file": "graphify/obsidian/Form1.md",
+      "x": 3740,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_camera",
+      "type": "file",
+      "file": "graphify/obsidian/Form1.Camera.cs.md",
+      "x": 3340,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g4",
+      "type": "group",
+      "label": "Configured HTTP Transport",
+      "x": 0,
+      "y": 1100,
+      "width": 880,
+      "height": 520,
+      "color": "5"
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_dispose",
+      "type": "file",
+      "file": "graphify/obsidian/.Dispose()_2.md",
+      "x": 20,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_getstatusasync",
+      "type": "file",
+      "file": "graphify/obsidian/.GetStatusAsync().md",
+      "x": 220,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_parseaddress",
+      "type": "file",
+      "file": "graphify/obsidian/.ParseAddress().md",
+      "x": 420,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_pingasync",
+      "type": "file",
+      "file": "graphify/obsidian/.PingAsync().md",
+      "x": 20,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_sendcommandasync",
+      "type": "file",
+      "file": "graphify/obsidian/.SendCommandAsync().md",
+      "x": 220,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_setspeedasync",
+      "type": "file",
+      "file": "graphify/obsidian/.SetSpeedAsync().md",
+      "x": 420,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice_stopasync",
+      "type": "file",
+      "file": "graphify/obsidian/.StopAsync().md",
+      "x": 20,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_commandreply",
+      "type": "file",
+      "file": "graphify/obsidian/CommandReply.md",
+      "x": 220,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclehttpservice",
+      "type": "file",
+      "file": "graphify/obsidian/VehicleHttpService.md",
+      "x": 420,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice",
+      "type": "file",
+      "file": "graphify/obsidian/VehicleHttpService.cs.md",
+      "x": 20,
+      "y": 1420,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vehiclehttpservice_vehiclestatus",
+      "type": "file",
+      "file": "graphify/obsidian/VehicleStatus.md",
+      "x": 220,
+      "y": 1420,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g5",
+      "type": "group",
+      "label": "Validated YAML Settings",
+      "x": 1180,
+      "y": 1100,
+      "width": 660,
+      "height": 420,
+      "color": "6"
+    },
+    {
+      "id": "n_appconfiguration_appconfiguration_range",
+      "type": "file",
+      "file": "graphify/obsidian/.Range().md",
+      "x": 1200,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_appconfiguration_validate",
+      "type": "file",
+      "file": "graphify/obsidian/.Validate().md",
+      "x": 1400,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_appconfiguration_validatecameraandmotor",
+      "type": "file",
+      "file": "graphify/obsidian/.ValidateCameraAndMotor().md",
+      "x": 1600,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_appconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/AppConfiguration.md",
+      "x": 1200,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/AppConfiguration.cs.md",
+      "x": 1400,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_cameraconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/CameraConfiguration.md",
+      "x": 1600,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_connectionconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/ConnectionConfiguration.md",
+      "x": 1200,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_motorconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/MotorConfiguration.md",
+      "x": 1400,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_appconfiguration_recognitionconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/RecognitionConfiguration.md",
+      "x": 1600,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g6",
+      "type": "group",
+      "label": "Configured Capture Worker",
+      "x": 2360,
+      "y": 1100,
+      "width": 660,
+      "height": 420,
+      "color": "1"
+    },
+    {
+      "id": "n_webcamservice_webcamservice_capture",
+      "type": "file",
+      "file": "graphify/obsidian/.Capture().md",
+      "x": 2380,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice_webcamservice_publish",
+      "type": "file",
+      "file": "graphify/obsidian/.Publish().md",
+      "x": 2580,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice_webcamservice_start",
+      "type": "file",
+      "file": "graphify/obsidian/.Start().md",
+      "x": 2780,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice_webcamservice_stopasync",
+      "type": "file",
+      "file": "graphify/obsidian/.StopAsync()_1.md",
+      "x": 2380,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice_webcamservice_takelatest",
+      "type": "file",
+      "file": "graphify/obsidian/.TakeLatest().md",
+      "x": 2580,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice_webcamservice_tobitmap",
+      "type": "file",
+      "file": "graphify/obsidian/.ToBitmap().md",
+      "x": 2780,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice_webcamservice",
+      "type": "file",
+      "file": "graphify/obsidian/WebcamService.md",
+      "x": 2380,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_webcamservice",
+      "type": "file",
+      "file": "graphify/obsidian/WebcamService.cs.md",
+      "x": 2580,
+      "y": 1340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g7",
+      "type": "group",
+      "label": "Dedicated Button Handlers",
+      "x": 3320,
+      "y": 1100,
+      "width": 660,
+      "height": 400,
+      "color": "2"
+    },
+    {
+      "id": "n_form1_form1_btnsimback_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnSimBack_Click().md",
+      "x": 3340,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnsimforward_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnSimForward_Click().md",
+      "x": 3540,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnsimleft_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnSimLeft_Click().md",
+      "x": 3740,
+      "y": 1180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnsimright_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnSimRight_Click().md",
+      "x": 3340,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnsimstop_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnSimStop_Click().md",
+      "x": 3540,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_simulatetrafficsign",
+      "type": "file",
+      "file": "graphify/obsidian/.SimulateTrafficSign().md",
+      "x": 3740,
+      "y": 1260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g8",
+      "type": "group",
+      "label": "Dedicated Button Handlers",
+      "x": 0,
+      "y": 1700,
+      "width": 660,
+      "height": 400,
+      "color": "3"
+    },
+    {
+      "id": "n_form1_form1_appendlog",
+      "type": "file",
+      "file": "graphify/obsidian/.AppendLog().md",
+      "x": 20,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnmodeauto_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnModeAuto_Click().md",
+      "x": 220,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnmodemanual_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnModeManual_Click().md",
+      "x": 420,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_btnrefreshcom_click",
+      "type": "file",
+      "file": "graphify/obsidian/.BtnRefreshCom_Click().md",
+      "x": 20,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_setoperationmode",
+      "type": "file",
+      "file": "graphify/obsidian/.SetOperationMode().md",
+      "x": 220,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g9",
+      "type": "group",
+      "label": "Configuration To Interface Binding",
+      "x": 1180,
+      "y": 1700,
+      "width": 660,
+      "height": 400,
+      "color": "4"
+    },
+    {
+      "id": "n_form1_configuration_form1_applyconfigurationtocontrols",
+      "type": "file",
+      "file": "graphify/obsidian/.ApplyConfigurationToControls().md",
+      "x": 1200,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_configuration_form1_loadapplicationconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/.LoadApplicationConfiguration().md",
+      "x": 1400,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_configuration_form1_saveapplicationconfiguration",
+      "type": "file",
+      "file": "graphify/obsidian/.SaveApplicationConfiguration().md",
+      "x": 1600,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_configuration_form1",
+      "type": "file",
+      "file": "graphify/obsidian/Form1_1.md",
+      "x": 1200,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_configuration",
+      "type": "file",
+      "file": "graphify/obsidian/Form1.Configuration.cs.md",
+      "x": 1400,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g10",
+      "type": "group",
+      "label": "Named Designer Event Bindings",
+      "x": 2360,
+      "y": 1700,
+      "width": 660,
+      "height": 400,
+      "color": "5"
+    },
+    {
+      "id": "n_form1_designer_form1_dispose",
+      "type": "file",
+      "file": "graphify/obsidian/.Dispose().md",
+      "x": 2380,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_designer_form1_initializecomponent",
+      "type": "file",
+      "file": "graphify/obsidian/.InitializeComponent().md",
+      "x": 2580,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_designer_form1",
+      "type": "file",
+      "file": "graphify/obsidian/Form1_3.md",
+      "x": 2780,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_designer",
+      "type": "file",
+      "file": "graphify/obsidian/Form1.Designer.cs.md",
+      "x": 2380,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_designer_xetuhanh4wd_nhom12",
+      "type": "file",
+      "file": "graphify/obsidian/XeTuHanh4WD_Nhom12_1.md",
+      "x": 2580,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g11",
+      "type": "group",
+      "label": "Application Startup",
+      "x": 3320,
+      "y": 1700,
+      "width": 600,
+      "height": 400,
+      "color": "6"
+    },
+    {
+      "id": "n_program_program_main",
+      "type": "file",
+      "file": "graphify/obsidian/.Main().md",
+      "x": 3340,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_program_program",
+      "type": "file",
+      "file": "graphify/obsidian/Program.md",
+      "x": 3540,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_program",
+      "type": "file",
+      "file": "graphify/obsidian/Program.cs.md",
+      "x": 3740,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_program_xetuhanhnhom12",
+      "type": "file",
+      "file": "graphify/obsidian/XETUHANHNHOM12.md",
+      "x": 3340,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g12",
+      "type": "group",
+      "label": "Atomic YAML Persistence",
+      "x": 0,
+      "y": 2180,
+      "width": 600,
+      "height": 400,
+      "color": "1"
+    },
+    {
+      "id": "n_configurationstore_configurationstore_loadorcreate",
+      "type": "file",
+      "file": "graphify/obsidian/.LoadOrCreate().md",
+      "x": 20,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_configurationstore_configurationstore_save",
+      "type": "file",
+      "file": "graphify/obsidian/.Save().md",
+      "x": 220,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_configurationstore_configurationstore",
+      "type": "file",
+      "file": "graphify/obsidian/ConfigurationStore.md",
+      "x": 420,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_configurationstore",
+      "type": "file",
+      "file": "graphify/obsidian/ConfigurationStore.cs.md",
+      "x": 20,
+      "y": 2340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g13",
+      "type": "group",
+      "label": "Dedicated Button Handlers",
+      "x": 1180,
+      "y": 2180,
+      "width": 600,
+      "height": 400,
+      "color": "2"
+    },
+    {
+      "id": "n_form1",
+      "type": "file",
+      "file": "graphify/obsidian/Form1.cs.md",
+      "x": 1200,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_xetuhanh4wd_nhom12",
+      "type": "file",
+      "file": "graphify/obsidian/XeTuHanh4WD_Nhom12.md",
+      "x": 1400,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g14",
+      "type": "group",
+      "label": "Dedicated Button Handlers",
+      "x": 2360,
+      "y": 2180,
+      "width": 600,
+      "height": 400,
+      "color": "3"
+    },
+    {
+      "id": "n_form1_form1_trksimdistance_scroll",
+      "type": "file",
+      "file": "graphify/obsidian/.TrkSimDistance_Scroll().md",
+      "x": 2380,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_form1_form1_updateultrasonicdistance",
+      "type": "file",
+      "file": "graphify/obsidian/.UpdateUltrasonicDistance().md",
+      "x": 2580,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_appconfiguration_appconfiguration_appconfiguration",
+      "fromNode": "n_appconfiguration",
+      "toNode": "n_appconfiguration_appconfiguration",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_connectionconfiguration",
+      "fromNode": "n_appconfiguration",
+      "toNode": "n_appconfiguration_connectionconfiguration",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_cameraconfiguration",
+      "fromNode": "n_appconfiguration",
+      "toNode": "n_appconfiguration_cameraconfiguration",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_motorconfiguration",
+      "fromNode": "n_appconfiguration",
+      "toNode": "n_appconfiguration_motorconfiguration",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_recognitionconfiguration",
+      "fromNode": "n_appconfiguration",
+      "toNode": "n_appconfiguration_recognitionconfiguration",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_appconfiguration_appconfiguration_validate",
+      "fromNode": "n_appconfiguration_appconfiguration",
+      "toNode": "n_appconfiguration_appconfiguration_validate",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_appconfiguration_appconfiguration_validatecameraandmotor",
+      "fromNode": "n_appconfiguration_appconfiguration",
+      "toNode": "n_appconfiguration_appconfiguration_validatecameraandmotor",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_appconfiguration_appconfiguration_range",
+      "fromNode": "n_appconfiguration_appconfiguration",
+      "toNode": "n_appconfiguration_appconfiguration_range",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_configurationstore_configurationstore_configurationstore",
+      "fromNode": "n_configurationstore",
+      "toNode": "n_configurationstore_configurationstore",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_configurationstore_configurationstore_configurationstore_configurationstore_loadorcreate",
+      "fromNode": "n_configurationstore_configurationstore",
+      "toNode": "n_configurationstore_configurationstore_loadorcreate",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_configurationstore_configurationstore_configurationstore_configurationstore_save",
+      "fromNode": "n_configurationstore_configurationstore",
+      "toNode": "n_configurationstore_configurationstore_save",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_camera_form1",
+      "fromNode": "n_form1_camera",
+      "toNode": "n_form1_camera_form1",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_initializecameraview",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_initializecameraview",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_onshown",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_onshown",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_camerastatus_click",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_camerastatus_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_togglecameraasync",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_togglecameraasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_stopcameraasync",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_stopcameraasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_cameratimer_tick",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_cameratimer_tick",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_applycameraframe",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_applycameraframe",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_cameraunavailable",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_cameraunavailable",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_armselectedcameraauto",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_armselectedcameraauto",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_observecamerasign",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_observecamerasign",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_camera_form1_form1_camera_form1_disarmcameraauto",
+      "fromNode": "n_form1_camera_form1",
+      "toNode": "n_form1_camera_form1_disarmcameraauto",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_configuration_form1_configuration_form1",
+      "fromNode": "n_form1_configuration",
+      "toNode": "n_form1_configuration_form1",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_configuration_form1_form1_configuration_form1_loadapplicationconfiguration",
+      "fromNode": "n_form1_configuration_form1",
+      "toNode": "n_form1_configuration_form1_loadapplicationconfiguration",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_configuration_form1_form1_configuration_form1_applyconfigurationtocontrols",
+      "fromNode": "n_form1_configuration_form1",
+      "toNode": "n_form1_configuration_form1_applyconfigurationtocontrols",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_configuration_form1_form1_configuration_form1_saveapplicationconfiguration",
+      "fromNode": "n_form1_configuration_form1",
+      "toNode": "n_form1_configuration_form1_saveapplicationconfiguration",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_xetuhanh4wd_nhom12",
+      "fromNode": "n_form1",
+      "toNode": "n_form1_xetuhanh4wd_nhom12",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1",
+      "fromNode": "n_form1",
+      "toNode": "n_form1_form1",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_piccamerafeed_paint",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_piccamerafeed_paint",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_piclogo_paint",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_piclogo_paint",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_trksimdistance_scroll",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_trksimdistance_scroll",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_updateultrasonicdistance",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_updateultrasonicdistance",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_setoperationmode",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_setoperationmode",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_simulatetrafficsign",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_simulatetrafficsign",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_sendmotorcommand",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_sendmotorcommand",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_processcmdkey",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_processcmdkey",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_onkeyup",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_onkeyup",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_appendlog",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_appendlog",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnconnect_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnconnect_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnrefreshcom_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnrefreshcom_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnmodeauto_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnmodeauto_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnmodemanual_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnmodemanual_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnstop_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnstop_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_trkpwmspeed_scroll",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_trkpwmspeed_scroll",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnsimforward_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnsimforward_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnsimback_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnsimback_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnsimleft_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnsimleft_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnsimright_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnsimright_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnsimstop_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnsimstop_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnforward_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnforward_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnforward_mousedown",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnforward_mousedown",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnforward_mouseup",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnforward_mouseup",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnforward_mousecapturechanged",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnforward_mousecapturechanged",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnbackward_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnbackward_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnbackward_mousedown",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnbackward_mousedown",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnbackward_mouseup",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnbackward_mouseup",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnbackward_mousecapturechanged",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnbackward_mousecapturechanged",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnleft_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnleft_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnleft_mousedown",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnleft_mousedown",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnleft_mouseup",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnleft_mouseup",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnleft_mousecapturechanged",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnleft_mousecapturechanged",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnright_click",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnright_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnright_mousedown",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnright_mousedown",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnright_mouseup",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnright_mouseup",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_form1_form1_form1_btnright_mousecapturechanged",
+      "fromNode": "n_form1_form1",
+      "toNode": "n_form1_form1_btnright_mousecapturechanged",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_designer_form1_designer_xetuhanh4wd_nhom12",
+      "fromNode": "n_form1_designer",
+      "toNode": "n_form1_designer_xetuhanh4wd_nhom12",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_designer_form1_designer_form1",
+      "fromNode": "n_form1_designer",
+      "toNode": "n_form1_designer_form1",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_designer_form1_form1_designer_form1_dispose",
+      "fromNode": "n_form1_designer_form1",
+      "toNode": "n_form1_designer_form1_dispose",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_designer_form1_form1_designer_form1_initializecomponent",
+      "fromNode": "n_form1_designer_form1",
+      "toNode": "n_form1_designer_form1_initializecomponent",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_http_form1",
+      "fromNode": "n_form1_http",
+      "toNode": "n_form1_http_form1",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_initializehttpcontrol",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_initializehttpcontrol",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_togglehttpconnectionasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_togglehttpconnectionasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_connecthttpasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_connecthttpasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_savevehicleaddress",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_savevehicleaddress",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_disconnecthttpasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_disconnecthttpasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_updatehttpconnectioncontrols",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_updatehttpconnectioncontrols",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_httptimer_tick",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_httptimer_tick",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_starthttppump",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_starthttppump",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_pumphttpasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_pumphttpasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_queuespeedchange",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_queuespeedchange",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_flushlatestspeedasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_flushlatestspeedasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_sendheartbeatasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_sendheartbeatasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_flushlatestcommandasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_flushlatestcommandasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_pollvehiclestatusasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_pollvehiclestatusasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_handlehttpfailureasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_handlehttpfailureasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_tryrecoverhttpasync",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_tryrecoverhttpasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_restorestoppedhttpsession",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_restorestoppedhttpsession",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_applyvehiclestatus",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_applyvehiclestatus",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_ondeactivate",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_ondeactivate",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_onformclosing",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_onformclosing",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_form1_http_form1_form1_http_form1_onformclosed",
+      "fromNode": "n_form1_http_form1",
+      "toNode": "n_form1_http_form1_onformclosed",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_program_program_xetuhanhnhom12",
+      "fromNode": "n_program",
+      "toNode": "n_program_xetuhanhnhom12",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_program_program_program",
+      "fromNode": "n_program",
+      "toNode": "n_program_program",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_program_program_program_program_main",
+      "fromNode": "n_program_program",
+      "toNode": "n_program_program_main",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector",
+      "fromNode": "n_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_signstabilitygate",
+      "fromNode": "n_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_signstabilitygate",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_detect",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_detect",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_contours",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_contours",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_detectstop",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_detectstop",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_detectarrow",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_detectarrow",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_templatescore",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_templatescore",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_proportional",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_proportional",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_extractwhite",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_extractwhite",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_normalizesymbol",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_normalizesymbol",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_drawsymbol",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_drawsymbol",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_drawlongturn",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_drawlongturn",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_trafficsigndetector_trafficsigndetector_dispose",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_dispose",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_signstabilitygate_trafficsigndetector_signstabilitygate_reset",
+      "fromNode": "n_trafficsigndetector_signstabilitygate",
+      "toNode": "n_trafficsigndetector_signstabilitygate_reset",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_trafficsigndetector_signstabilitygate_trafficsigndetector_signstabilitygate_observe",
+      "fromNode": "n_trafficsigndetector_signstabilitygate",
+      "toNode": "n_trafficsigndetector_signstabilitygate_observe",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice",
+      "fromNode": "n_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_commandreply",
+      "fromNode": "n_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_commandreply",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclestatus",
+      "fromNode": "n_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclestatus",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_parseaddress",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_parseaddress",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_sendcommandasync",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_sendcommandasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_setspeedasync",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_setspeedasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_pingasync",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_pingasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_stopasync",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_stopasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_getstatusasync",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_getstatusasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_vehiclehttpservice_dispose",
+      "fromNode": "n_vehiclehttpservice_vehiclehttpservice",
+      "toNode": "n_vehiclehttpservice_vehiclehttpservice_dispose",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice",
+      "fromNode": "n_webcamservice",
+      "toNode": "n_webcamservice_webcamservice",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice_webcamservice_start",
+      "fromNode": "n_webcamservice_webcamservice",
+      "toNode": "n_webcamservice_webcamservice_start",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice_webcamservice_takelatest",
+      "fromNode": "n_webcamservice_webcamservice",
+      "toNode": "n_webcamservice_webcamservice_takelatest",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice_webcamservice_capture",
+      "fromNode": "n_webcamservice_webcamservice",
+      "toNode": "n_webcamservice_webcamservice_capture",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice_webcamservice_tobitmap",
+      "fromNode": "n_webcamservice_webcamservice",
+      "toNode": "n_webcamservice_webcamservice_tobitmap",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice_webcamservice_publish",
+      "fromNode": "n_webcamservice_webcamservice",
+      "toNode": "n_webcamservice_webcamservice_publish",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_webcamservice_webcamservice_webcamservice_webcamservice_stopasync",
+      "fromNode": "n_webcamservice_webcamservice",
+      "toNode": "n_webcamservice_webcamservice_stopasync",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_validate_appconfiguration_appconfiguration_range",
+      "fromNode": "n_appconfiguration_appconfiguration_validate",
+      "toNode": "n_appconfiguration_appconfiguration_range",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_validate_appconfiguration_appconfiguration_validatecameraandmotor",
+      "fromNode": "n_appconfiguration_appconfiguration_validate",
+      "toNode": "n_appconfiguration_appconfiguration_validatecameraandmotor",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_appconfiguration_appconfiguration_validatecameraandmotor_appconfiguration_appconfiguration_range",
+      "fromNode": "n_appconfiguration_appconfiguration_validatecameraandmotor",
+      "toNode": "n_appconfiguration_appconfiguration_range",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_configurationstore_configurationstore_loadorcreate_configurationstore_configurationstore_save",
+      "fromNode": "n_configurationstore_configurationstore_loadorcreate",
+      "toNode": "n_configurationstore_configurationstore_save",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_onshown_form1_camera_form1_togglecameraasync",
+      "fromNode": "n_form1_camera_form1_onshown",
+      "toNode": "n_form1_camera_form1_togglecameraasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_camerastatus_click_form1_camera_form1_togglecameraasync",
+      "fromNode": "n_form1_camera_form1_camerastatus_click",
+      "toNode": "n_form1_camera_form1_togglecameraasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_togglecameraasync_form1_camera_form1_stopcameraasync",
+      "fromNode": "n_form1_camera_form1_togglecameraasync",
+      "toNode": "n_form1_camera_form1_stopcameraasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_togglecameraasync_form1_camera_form1_cameraunavailable",
+      "fromNode": "n_form1_camera_form1_togglecameraasync",
+      "toNode": "n_form1_camera_form1_cameraunavailable",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_stopcameraasync_form1_camera_form1_disarmcameraauto",
+      "fromNode": "n_form1_camera_form1_stopcameraasync",
+      "toNode": "n_form1_camera_form1_disarmcameraauto",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_cameratimer_tick_form1_camera_form1_disarmcameraauto",
+      "fromNode": "n_form1_camera_form1_cameratimer_tick",
+      "toNode": "n_form1_camera_form1_disarmcameraauto",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_cameratimer_tick_form1_camera_form1_cameraunavailable",
+      "fromNode": "n_form1_camera_form1_cameratimer_tick",
+      "toNode": "n_form1_camera_form1_cameraunavailable",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_cameratimer_tick_form1_camera_form1_applycameraframe",
+      "fromNode": "n_form1_camera_form1_cameratimer_tick",
+      "toNode": "n_form1_camera_form1_applycameraframe",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_applycameraframe_form1_camera_form1_cameraunavailable",
+      "fromNode": "n_form1_camera_form1_applycameraframe",
+      "toNode": "n_form1_camera_form1_cameraunavailable",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_applycameraframe_form1_camera_form1_observecamerasign",
+      "fromNode": "n_form1_camera_form1_applycameraframe",
+      "toNode": "n_form1_camera_form1_observecamerasign",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_camera_form1_cameraunavailable_form1_camera_form1_disarmcameraauto",
+      "fromNode": "n_form1_camera_form1_cameraunavailable",
+      "toNode": "n_form1_camera_form1_disarmcameraauto",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_configuration_form1_loadapplicationconfiguration_form1_configuration_form1_applyconfigurationtocontrols",
+      "fromNode": "n_form1_configuration_form1_loadapplicationconfiguration",
+      "toNode": "n_form1_configuration_form1_applyconfigurationtocontrols",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_trksimdistance_scroll_form1_form1_updateultrasonicdistance",
+      "fromNode": "n_form1_form1_trksimdistance_scroll",
+      "toNode": "n_form1_form1_updateultrasonicdistance",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_updateultrasonicdistance_form1_form1_sendmotorcommand",
+      "fromNode": "n_form1_form1_updateultrasonicdistance",
+      "toNode": "n_form1_form1_sendmotorcommand",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_setoperationmode_form1_form1_appendlog",
+      "fromNode": "n_form1_form1_setoperationmode",
+      "toNode": "n_form1_form1_appendlog",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_setoperationmode_form1_form1_sendmotorcommand",
+      "fromNode": "n_form1_form1_setoperationmode",
+      "toNode": "n_form1_form1_sendmotorcommand",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_setoperationmode_form1_form1_btnmodeauto_click",
+      "fromNode": "n_form1_form1_setoperationmode",
+      "toNode": "n_form1_form1_btnmodeauto_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_setoperationmode_form1_form1_btnmodemanual_click",
+      "fromNode": "n_form1_form1_setoperationmode",
+      "toNode": "n_form1_form1_btnmodemanual_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_simulatetrafficsign_form1_form1_appendlog",
+      "fromNode": "n_form1_form1_simulatetrafficsign",
+      "toNode": "n_form1_form1_appendlog",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_simulatetrafficsign_form1_form1_btnsimforward_click",
+      "fromNode": "n_form1_form1_simulatetrafficsign",
+      "toNode": "n_form1_form1_btnsimforward_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_simulatetrafficsign_form1_form1_btnsimback_click",
+      "fromNode": "n_form1_form1_simulatetrafficsign",
+      "toNode": "n_form1_form1_btnsimback_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_simulatetrafficsign_form1_form1_btnsimleft_click",
+      "fromNode": "n_form1_form1_simulatetrafficsign",
+      "toNode": "n_form1_form1_btnsimleft_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_simulatetrafficsign_form1_form1_btnsimright_click",
+      "fromNode": "n_form1_form1_simulatetrafficsign",
+      "toNode": "n_form1_form1_btnsimright_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_simulatetrafficsign_form1_form1_btnsimstop_click",
+      "fromNode": "n_form1_form1_simulatetrafficsign",
+      "toNode": "n_form1_form1_btnsimstop_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_appendlog",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_appendlog",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_processcmdkey",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_processcmdkey",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_onkeyup",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_onkeyup",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnstop_click",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnstop_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnforward_click",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnforward_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnforward_mousedown",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnforward_mousedown",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnforward_mouseup",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnforward_mouseup",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnforward_mousecapturechanged",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnforward_mousecapturechanged",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnbackward_click",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnbackward_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnbackward_mousedown",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnbackward_mousedown",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnbackward_mouseup",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnbackward_mouseup",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnbackward_mousecapturechanged",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnbackward_mousecapturechanged",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnleft_click",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnleft_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnleft_mousedown",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnleft_mousedown",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnleft_mouseup",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnleft_mouseup",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnleft_mousecapturechanged",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnleft_mousecapturechanged",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnright_click",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnright_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnright_mousedown",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnright_mousedown",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnright_mouseup",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnright_mouseup",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_sendmotorcommand_form1_form1_btnright_mousecapturechanged",
+      "fromNode": "n_form1_form1_sendmotorcommand",
+      "toNode": "n_form1_form1_btnright_mousecapturechanged",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_form1_appendlog_form1_form1_btnrefreshcom_click",
+      "fromNode": "n_form1_form1_appendlog",
+      "toNode": "n_form1_form1_btnrefreshcom_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_togglehttpconnectionasync_form1_http_form1_disconnecthttpasync",
+      "fromNode": "n_form1_http_form1_togglehttpconnectionasync",
+      "toNode": "n_form1_http_form1_disconnecthttpasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_togglehttpconnectionasync_form1_http_form1_connecthttpasync",
+      "fromNode": "n_form1_http_form1_togglehttpconnectionasync",
+      "toNode": "n_form1_http_form1_connecthttpasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_connecthttpasync_form1_http_form1_disconnecthttpasync",
+      "fromNode": "n_form1_http_form1_connecthttpasync",
+      "toNode": "n_form1_http_form1_disconnecthttpasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_connecthttpasync_form1_http_form1_updatehttpconnectioncontrols",
+      "fromNode": "n_form1_http_form1_connecthttpasync",
+      "toNode": "n_form1_http_form1_updatehttpconnectioncontrols",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_connecthttpasync_form1_http_form1_applyvehiclestatus",
+      "fromNode": "n_form1_http_form1_connecthttpasync",
+      "toNode": "n_form1_http_form1_applyvehiclestatus",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_connecthttpasync_form1_http_form1_savevehicleaddress",
+      "fromNode": "n_form1_http_form1_connecthttpasync",
+      "toNode": "n_form1_http_form1_savevehicleaddress",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_disconnecthttpasync_form1_http_form1_updatehttpconnectioncontrols",
+      "fromNode": "n_form1_http_form1_disconnecthttpasync",
+      "toNode": "n_form1_http_form1_updatehttpconnectioncontrols",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_disconnecthttpasync_form1_http_form1_onformclosing",
+      "fromNode": "n_form1_http_form1_disconnecthttpasync",
+      "toNode": "n_form1_http_form1_onformclosing",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_updatehttpconnectioncontrols_form1_http_form1_handlehttpfailureasync",
+      "fromNode": "n_form1_http_form1_updatehttpconnectioncontrols",
+      "toNode": "n_form1_http_form1_handlehttpfailureasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_updatehttpconnectioncontrols_form1_http_form1_tryrecoverhttpasync",
+      "fromNode": "n_form1_http_form1_updatehttpconnectioncontrols",
+      "toNode": "n_form1_http_form1_tryrecoverhttpasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_httptimer_tick_form1_http_form1_starthttppump",
+      "fromNode": "n_form1_http_form1_httptimer_tick",
+      "toNode": "n_form1_http_form1_starthttppump",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_starthttppump_form1_http_form1_pumphttpasync",
+      "fromNode": "n_form1_http_form1_starthttppump",
+      "toNode": "n_form1_http_form1_pumphttpasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_starthttppump_form1_http_form1_queuespeedchange",
+      "fromNode": "n_form1_http_form1_starthttppump",
+      "toNode": "n_form1_http_form1_queuespeedchange",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_pumphttpasync_form1_http_form1_flushlatestcommandasync",
+      "fromNode": "n_form1_http_form1_pumphttpasync",
+      "toNode": "n_form1_http_form1_flushlatestcommandasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_pumphttpasync_form1_http_form1_sendheartbeatasync",
+      "fromNode": "n_form1_http_form1_pumphttpasync",
+      "toNode": "n_form1_http_form1_sendheartbeatasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_pumphttpasync_form1_http_form1_flushlatestspeedasync",
+      "fromNode": "n_form1_http_form1_pumphttpasync",
+      "toNode": "n_form1_http_form1_flushlatestspeedasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_pumphttpasync_form1_http_form1_pollvehiclestatusasync",
+      "fromNode": "n_form1_http_form1_pumphttpasync",
+      "toNode": "n_form1_http_form1_pollvehiclestatusasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_pumphttpasync_form1_http_form1_handlehttpfailureasync",
+      "fromNode": "n_form1_http_form1_pumphttpasync",
+      "toNode": "n_form1_http_form1_handlehttpfailureasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_pollvehiclestatusasync_form1_http_form1_applyvehiclestatus",
+      "fromNode": "n_form1_http_form1_pollvehiclestatusasync",
+      "toNode": "n_form1_http_form1_applyvehiclestatus",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_handlehttpfailureasync_form1_http_form1_tryrecoverhttpasync",
+      "fromNode": "n_form1_http_form1_handlehttpfailureasync",
+      "toNode": "n_form1_http_form1_tryrecoverhttpasync",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_tryrecoverhttpasync_form1_http_form1_restorestoppedhttpsession",
+      "fromNode": "n_form1_http_form1_tryrecoverhttpasync",
+      "toNode": "n_form1_http_form1_restorestoppedhttpsession",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_form1_http_form1_restorestoppedhttpsession_form1_http_form1_applyvehiclestatus",
+      "fromNode": "n_form1_http_form1_restorestoppedhttpsession",
+      "toNode": "n_form1_http_form1_applyvehiclestatus",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_detect_trafficsigndetector_trafficsigndetector_contours",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector_detect",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_contours",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_trafficsigndetector_trafficsigndetector_detect_trafficsigndetector_trafficsigndetector_detectstop",
+      "fromNode": "n_trafficsigndetector_trafficsigndetector_detect",
+      "toNode": "n_trafficsigndetector_trafficsigndetector_detectstop",
+      "label": "calls [INFERRED]"
+    }
+  ]
+}
