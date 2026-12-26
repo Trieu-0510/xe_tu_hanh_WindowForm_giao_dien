@@ -508,13 +508,15 @@ namespace XeTuHanh4WD_Nhom12
             this.lblScanRight.Text = "PHẢI: — cm";
             this.lblScanRight.Location = new Point(208, 364);
             this.lblScanRight.Size = new Size(174, 32);
-            foreach (Label label in new[] { lblScanLeft, lblScanRight })
-            {
-                label.BackColor = Color.FromArgb(243, 244, 246);
-                label.ForeColor = Color.FromArgb(55, 65, 81);
-                label.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-                label.TextAlign = ContentAlignment.MiddleCenter;
-            }
+            this.lblScanLeft.BackColor = Color.FromArgb(243, 244, 246);
+            this.lblScanLeft.ForeColor = Color.FromArgb(55, 65, 81);
+            this.lblScanLeft.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            this.lblScanLeft.TextAlign = ContentAlignment.MiddleCenter;
+
+            this.lblScanRight.BackColor = Color.FromArgb(243, 244, 246);
+            this.lblScanRight.ForeColor = Color.FromArgb(55, 65, 81);
+            this.lblScanRight.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            this.lblScanRight.TextAlign = ContentAlignment.MiddleCenter;
             this.lblScanResult.Text = "Chưa quét vật cản";
             this.lblScanResult.Location = new Point(20, 400);
             this.lblScanResult.Size = new Size(362, 32);
