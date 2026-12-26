@@ -51,8 +51,8 @@ public sealed class ConnectionConfiguration
 {
     public string Esp32Url { get; set; } = "";
     public int RequestTimeoutMs { get; set; } = 450;
-    public int HeartbeatIntervalMs { get; set; } = 250;
-    public int StatusIntervalMs { get; set; } = 1000;
+    public int HeartbeatIntervalMs { get; set; } = 150;
+    public int StatusIntervalMs { get; set; } = 1500;
     public int RecoveryAttempts { get; set; } = 3;
     public int RecoveryBackoffMs { get; set; } = 150;
 }

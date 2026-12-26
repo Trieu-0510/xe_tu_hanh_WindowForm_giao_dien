@@ -49,10 +49,10 @@ public partial class Form1
         if (connectionBusy || closing) return;
         connectionBusy = true;
         btnConnect.Enabled = btnRefreshCom.Enabled = cmbComPorts.Enabled = false;
-        AppendLog("Đang quét mạng Wi-Fi tìm địa chỉ HTTP của ESP32...");
+        AppendLog("Đang kiểm tra ESP32 tại 192.168.4.1...");
         try
         {
-            (string? foundUrl, List<string> subnets) = await VehicleHttpService.DiscoverAsync();
+            (string? foundUrl, List<string> subnets) = await VehicleHttpService.DiscoverAsync(connectTimeoutMs: configuration.Connection.RequestTimeoutMs, accessPointOnly: true);
             if (closing) return;
             if (!string.IsNullOrEmpty(foundUrl))
             {
@@ -90,7 +90,7 @@ public partial class Form1
             if (httpConnected) await DisconnectHttpAsync();
             else
             {
-                var discovery = await VehicleHttpService.DiscoverAsync();
+                var discovery = await VehicleHttpService.DiscoverAsync(connectTimeoutMs: configuration.Connection.RequestTimeoutMs, accessPointOnly: true);
                 string? foundUrl = discovery.FoundUrl;
                 if (string.IsNullOrEmpty(foundUrl))
                 {

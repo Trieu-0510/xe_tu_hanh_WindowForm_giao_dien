@@ -1,9 +1,9 @@
 # Cau hinh WinForms. IP, PWM va camera duoc luu lai khi thay doi tren ung dung.
 connection:
-  esp32_url: "http://xetuhanh.local/"
+  esp32_url: "http://192.168.4.1/"
   request_timeout_ms: 450
-  heartbeat_interval_ms: 250
-  status_interval_ms: 1000
+  heartbeat_interval_ms: 150
+  status_interval_ms: 1500
   recovery_attempts: 3
   recovery_backoff_ms: 150
 camera:

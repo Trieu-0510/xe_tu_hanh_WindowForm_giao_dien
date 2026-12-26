@@ -121,8 +121,16 @@ public sealed class VehicleHttpService : IDisposable
     /*===========================
       Quét mDNS và dải Wi-Fi hiện tại để tự tìm địa chỉ HTTP của ESP32
     =============================*/
-    public static async Task<(string? FoundUrl, List<string> ScannedSubnets)> DiscoverAsync(int port = 80, int connectTimeoutMs = 450)
+    public static async Task<(string? FoundUrl, List<string> ScannedSubnets)> DiscoverAsync(int port = 80, int connectTimeoutMs = 450, bool accessPointOnly = false)
     {
+        // Firmware SoftAP uses a static IP; do not scan other networks in AP mode.
+        if (accessPointOnly)
+        {
+            string apUrl = $"http://192.168.4.1:{port}/";
+            bool found = await VerifyEsp32StatusAsync(apUrl, connectTimeoutMs);
+            return (found ? apUrl : null, new List<string> { "192.168.4.0/24" });
+        }
+
         string[] preferredUrls = { "http://192.168.4.1/", "http://xetuhanh.local/" };
         foreach (string preferredUrl in preferredUrls)
             if (await VerifyEsp32StatusAsync(preferredUrl)) return (preferredUrl, new List<string>());
@@ -209,13 +217,13 @@ public sealed class VehicleHttpService : IDisposable
         }
     }
 
-    private static async Task<bool> VerifyEsp32StatusAsync(string url)
+    private static async Task<bool> VerifyEsp32StatusAsync(string url, int requestTimeoutMs = 450)
     {
         for (int attempt = 0; attempt < 3; attempt++)
         {
             try
             {
-                using var probe = new VehicleHttpService(url, requestTimeoutMs: 450);
+                using var probe = new VehicleHttpService(url, requestTimeoutMs: requestTimeoutMs);
                 VehicleStatus status = await probe.GetStatusAsync();
                 return status.TimeoutMs >= 800;
             }
