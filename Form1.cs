@@ -27,7 +27,7 @@ namespace XeTuHanh4WD_Nhom12
             InitializeHttpControl();
             InitializeCameraView();
             SetOperationMode(false);
-            AppendLog("Hệ thống sẵn sàng. Nhập IP ESP32 vào ô chọn kết nối hiện có và nhấn KẾT NỐI.");
+            AppendLog("Đã kết nối Wi-Fi XeTuHanh-Nhom12? Bấm KẾT NỐI XE để bắt đầu.");
 
             // Tự động nạp file logo_hust.png hoặc logo_hust.jpg nếu có trong thư mục chạy
             if (File.Exists("logo_hust.png"))
@@ -40,7 +40,9 @@ namespace XeTuHanh4WD_Nhom12
         {
             if (picCameraFeed.Image != null) return;
             using var font = new Font("Segoe UI", 13F);
-            e.Graphics.DrawString("Chờ hình webcam — F6 bật/tắt, F7 đổi camera", font, Brushes.LightGray, 32, 120);
+            using var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            e.Graphics.DrawString("Hình ảnh từ camera", font, Brushes.LightGray,
+                new RectangleF(0, 0, picCameraFeed.Width, picCameraFeed.Height), format);
         }
         // Hiển thị Logo Bách Khoa (ưu tiên ảnh thật logo_hust.png / .jpg)
         private void PicLogo_Paint(object sender, PaintEventArgs e)
@@ -51,21 +53,16 @@ namespace XeTuHanh4WD_Nhom12
             g.Clear(Color.White);
 
             using (SolidBrush hustRed = new SolidBrush(Color.FromArgb(185, 28, 28)))
-            using (Pen hustPen = new Pen(Color.FromArgb(185, 28, 28), 2f))
+            using (Pen hustPen = new Pen(Color.FromArgb(185, 28, 28), 2f) { DashStyle = DashStyle.Dash })
             {
                 g.DrawRectangle(hustPen, 1, 1, picLogo.Width - 3, picLogo.Height - 3);
                 using (Font fBk = new Font("Arial", 11F, FontStyle.Bold))
                 using (Font fHust = new Font("Arial", 6F, FontStyle.Bold))
                 {
-                    g.DrawString("BK", fBk, hustRed, new PointF(8, 12));
-                    g.DrawString("HUST", fHust, hustRed, new PointF(8, 34));
+                    using (StringFormat center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+                        g.DrawString("LOGO\nBÁCH\nKHOA", fBk, hustRed, new RectangleF(3, 3, picLogo.Width - 6, picLogo.Height - 6), center);
                 }
             }
-        }
-
-        private void TrkSimDistance_Scroll(object sender, EventArgs e)
-        {
-            UpdateUltrasonicDistance(trkSimDistance.Value);
         }
 
         /*===========================
@@ -75,35 +72,34 @@ namespace XeTuHanh4WD_Nhom12
         {
             currentDistance = Math.Max(0, Math.Min(100, distCm));
             lblDistanceValue.Text = $"{currentDistance} cm";
-            prgDistance.Value = currentDistance;
 
             if (currentDistance <= 10)
             {
-                pnlUltraCard.BackColor = Color.FromArgb(127, 29, 29);
-                lblDistanceValue.ForeColor = Color.FromArgb(254, 202, 202);
-                lblSafetyNote.BackColor = Color.FromArgb(220, 38, 38);
-                lblSafetyNote.ForeColor = Color.White;
+                pnlUltraCard.BackColor = Color.White;
+                lblDistanceValue.ForeColor = Color.FromArgb(185, 28, 28);
+                lblSafetyNote.BackColor = Color.FromArgb(254, 226, 226);
+                lblSafetyNote.ForeColor = Color.FromArgb(185, 28, 28);
                 lblSafetyNote.Text = "NGUY HIỂM (≤ 10cm): TỰ ĐỘNG DỪNG KHẨN CẤP!";
 
-                if (lastSentCmd != 'S')
+                if (lastSentCmd == 'F')
                 {
                     SendMotorCommand('S', $"Vật cản gần ({currentDistance}cm ≤ 10cm) -> Ép dừng khẩn cấp!");
                 }
             }
             else if (currentDistance <= 25)
             {
-                pnlUltraCard.BackColor = Color.FromArgb(30, 41, 59);
-                lblDistanceValue.ForeColor = Color.FromArgb(250, 204, 21);
-                lblSafetyNote.BackColor = Color.FromArgb(113, 63, 18);
-                lblSafetyNote.ForeColor = Color.FromArgb(254, 240, 138);
+                pnlUltraCard.BackColor = Color.White;
+                lblDistanceValue.ForeColor = Color.FromArgb(180, 83, 9);
+                lblSafetyNote.BackColor = Color.FromArgb(255, 247, 237);
+                lblSafetyNote.ForeColor = Color.FromArgb(146, 64, 14);
                 lblSafetyNote.Text = "Cảnh báo: Phát hiện vật cản phía trước (11-25cm)";
             }
             else
             {
-                pnlUltraCard.BackColor = Color.FromArgb(30, 41, 59);
-                lblDistanceValue.ForeColor = Color.FromArgb(74, 222, 128);
-                lblSafetyNote.BackColor = Color.FromArgb(20, 83, 45);
-                lblSafetyNote.ForeColor = Color.FromArgb(187, 247, 208);
+                pnlUltraCard.BackColor = Color.White;
+                lblDistanceValue.ForeColor = Color.FromArgb(21, 128, 61);
+                lblSafetyNote.BackColor = Color.FromArgb(220, 252, 231);
+                lblSafetyNote.ForeColor = Color.FromArgb(22, 101, 52);
                 lblSafetyNote.Text = "An toàn: Cách xe ≤ 10cm sẽ tự động DỪNG KHẨN CẤP!";
             }
         }
@@ -116,10 +112,12 @@ namespace XeTuHanh4WD_Nhom12
             isAutoMode = auto;
             if (isAutoMode)
             {
-                btnModeAuto.BackColor = Color.FromArgb(220, 38, 38);
+                btnModeAuto.BackColor = Color.FromArgb(200, 20, 55);
                 btnModeAuto.ForeColor = Color.White;
-                btnModeManual.BackColor = Color.FromArgb(51, 65, 85);
-                btnModeManual.ForeColor = Color.FromArgb(148, 163, 184);
+                btnModeManual.BackColor = Color.White;
+                btnModeManual.ForeColor = Color.FromArgb(55, 65, 81);
+                btnModeAuto.FlatAppearance.BorderColor = Color.FromArgb(200, 20, 55);
+                btnModeManual.FlatAppearance.BorderColor = Color.FromArgb(156, 163, 175);
 
                 btnForward.Enabled = btnBackward.Enabled = btnLeft.Enabled = btnRight.Enabled = false;
                 AppendLog("Chuyển sang chế độ AUTO (Tự hành theo 5 biển báo).");
@@ -130,10 +128,12 @@ namespace XeTuHanh4WD_Nhom12
             else
             {
                 DisarmCameraAuto();
-                btnModeManual.BackColor = Color.FromArgb(37, 99, 235);
+                btnModeManual.BackColor = Color.FromArgb(200, 20, 55);
                 btnModeManual.ForeColor = Color.White;
-                btnModeAuto.BackColor = Color.FromArgb(51, 65, 85);
-                btnModeAuto.ForeColor = Color.FromArgb(148, 163, 184);
+                btnModeAuto.BackColor = Color.White;
+                btnModeAuto.ForeColor = Color.FromArgb(55, 65, 81);
+                btnModeManual.FlatAppearance.BorderColor = Color.FromArgb(200, 20, 55);
+                btnModeAuto.FlatAppearance.BorderColor = Color.FromArgb(156, 163, 175);
 
                 btnForward.Enabled = btnBackward.Enabled = btnLeft.Enabled = btnRight.Enabled = true;
                 SendMotorCommand('S', "Chuyển sang chế độ MANUAL (Lái tay).");
@@ -156,10 +156,10 @@ namespace XeTuHanh4WD_Nhom12
                 if (cmd != 'S') AppendLog("Chưa kết nối HTTP với ESP32; không gửi lệnh chạy.");
                 return;
             }
-            if (sensorAvailable && currentDistance <= 10 && cmd != 'S')
+            if (sensorAvailable && currentDistance <= 10 && cmd == 'F')
             {
                 cmd = 'S';
-                logMessage = $"CHẶN LỆNH: Vật cản đang ở {currentDistance}cm (≤ 10cm)!";
+                logMessage = $"CHẶN LỆNH TIẾN: Vật cản đang ở {currentDistance}cm (≤ 10cm)!";
             }
             lastSentCmd = cmd;
             commandVersion++;
@@ -195,8 +195,19 @@ namespace XeTuHanh4WD_Nhom12
             base.OnKeyUp(e);
         }
 
+        private void BtnClearLog_Click(object? sender, EventArgs e)
+        {
+            rtbConsoleLog.Clear();
+        }
+
         private void AppendLog(string message)
         {
+            if (IsDisposed || rtbConsoleLog.IsDisposed) return;
+            if (InvokeRequired)
+            {
+                try { BeginInvoke(() => AppendLog(message)); } catch { }
+                return;
+            }
             string time = DateTime.Now.ToString("HH:mm:ss");
             rtbConsoleLog.AppendText($"[{time}] {message}\n");
             rtbConsoleLog.ScrollToCaret();
@@ -207,10 +218,9 @@ namespace XeTuHanh4WD_Nhom12
             connectionTask = ToggleHttpConnectionAsync();
             await connectionTask;
         }
-        private void BtnRefreshCom_Click(object? sender, EventArgs e)
+        private async void BtnRefreshCom_Click(object? sender, EventArgs e)
         {
-            if (httpConnected) { nextStatusUtc = DateTime.MinValue; StartHttpPump(); }
-            else AppendLog("Nhập IP ESP32 vào ô chọn kết nối hiện có, rồi nhấn KẾT NỐI. Lấy IP từ Serial Monitor 115200.");
+            await RefreshOrDiscoverEsp32Async();
         }
 
         /*===========================

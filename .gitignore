@@ -1,0 +1,31 @@
+﻿# .NET build output (including test projects)
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Visual Studio / user-specific settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results and coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+
+# Generated code analysis
+/graphify-out/
+.graphify_*.json
+
+# Windows / macOS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

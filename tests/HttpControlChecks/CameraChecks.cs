@@ -49,7 +49,7 @@ internal static partial class Program
         using Mat right = RenderSign("RIGHT", 60, 450);
         using var combined = new Mat();
         Cv2.Max(forward, right, combined);
-        Check(detector.Detect(combined) == null, "Conflicting arrow signs do not produce movement");
+        Check(detector.Detect(combined)?.IsConflict == true, "Conflicting arrow signs are explicitly marked for immediate stop");
         using Mat stop = RenderSign("STOP", 60, 450);
         Cv2.Max(forward, stop, combined);
         Check(detector.Detect(combined)?.Sign == "STOP", "STOP takes precedence over another sign");
@@ -58,7 +58,7 @@ internal static partial class Program
         Check(gate.Observe("FORWARD", t) == null, "One arrow frame cannot start movement");
         Check(gate.Observe("FORWARD", t.AddMilliseconds(100)) == null, "Two arrow frames cannot start movement");
         Check(gate.Observe("FORWARD", t.AddMilliseconds(210)) == "FORWARD", "Stable arrow over 200 ms can be accepted");
-        Check(gate.Observe(null, t.AddMilliseconds(220)) == null && gate.Observe("FORWARD", t.AddMilliseconds(230)) == null, "Missing sign resets temporal stability");
+        Check(gate.Observe(null, t.AddMilliseconds(220)) == "FORWARD" && gate.Observe(null, t.AddMilliseconds(500)) == null && gate.Observe("FORWARD", t.AddMilliseconds(510)) == null, "Missing sign uses bounded grace then resets temporal stability");
         Check(gate.Observe("STOP", t.AddMilliseconds(240)) == "STOP", "STOP is accepted immediately");
         using var form = new Form1();
         var handler = new FakeHandler();

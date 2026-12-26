@@ -21,7 +21,7 @@ Model AI huan luyen voi du lieu rieng la huong nang cap neu can nhan o nhieu goc
 
 Thu vien: OpenCvSharp4.Windows 4.13.0.20261107.
 Tai lieu: https://shimat.github.io/opencvsharp/articles/guides/video-io.html
-Kiem tra: 131 HTTP/PWM/UI/camera checks; webcam laptop da lay duoc khung 640x480.
+Kiem tra: 222 HTTP/PWM/UI/camera checks; webcam laptop da lay duoc khung 640x480.
 Chua kiem tra tu hanh tren xe that.
 Cap nhat: da them bien re trai/phai than dai, goc bo tron tren dien thoai;
 phuc hoi vung bien khi than mui ten cham mep xanh; loai net gap khuc khong co dau mui ten.
@@ -29,4 +29,6 @@ Neu dang chon AUTO, ket noi lai thanh cong se tu cho phep AUTO, cho bien moi on 
 
 Sua reconnect AUTO: ngat ket noi van gui dung va xoa ket qua cu; ket noi lai chi khoi phuc AUTO neu che do dang chon la AUTO. Khung hinh truoc luc ket noi bi bo qua. MANUAL van la MANUAL.
 
-HTTP: request thong thuong timeout 450 ms, heartbeat 250 ms, watchdog ESP32 van 800 ms. Neu mang giat ngan, WinForms huy lenh chay, chi thu dung + doc trang thai toi da 3 lan. Phuc hoi duoc thi giu ket noi nhung xe van dung; bam nut lai hoac AUTO de chay lai. Khong lap lai lenh di chuyen cu. Mat mang dai van ngat ket noi.
+HTTP: request thong thuong timeout 450 ms, heartbeat 250 ms, watchdog ESP32 van 800 ms. Neu mang giat ngan, WinForms huy lenh chay, chi thu dung + doc trang thai toi da 3 lan. Phuc hoi duoc thi xac nhan xe dung truoc. AUTO truoc do dang hoat dong chi tiep tuc sau bien moi on dinh neu chua bam DUNG, doi MANUAL, loi camera hay mat focus trong luc phuc hoi. Khong lap lai lenh di chuyen cu. Mat mang dai van ngat ket noi.
+
+NHAN DIEN ON DINH HON: recognition.missing_detection_grace_ms mac dinh 250 (0..300). Chi giu huong da xac nhan khi mat nhan dien thoang qua; het khoang dem phai dung va nhan on dinh lai. STOP va huong mau thuan bo qua dem. Mat camera khong dung dem nay. Nguong khop mui ten van 80%, 3 khung hinh/200 ms. AUTO sau phuc hoi mang phai dung khung hinh moi, khong lap lai lenh cu.

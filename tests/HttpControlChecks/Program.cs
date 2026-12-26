@@ -24,6 +24,7 @@ internal static partial class Program
             ReconnectAutoChecks();
             HttpRecoveryChecks();
             ConfigurationAndButtonChecks();
+            AutoContinuityChecks();
             Console.WriteLine($"PASS: {passed} checks");
             return 0;
         }

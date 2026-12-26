@@ -53,7 +53,7 @@ public sealed class WebcamService
                 if (!camera.Read(image) || image.Empty()) throw new IOException("Mất hình webcam.");
                 DateTime captured = DateTime.UtcNow;
                 SignDetection? detection = detector.Detect(image);
-                if (detection != null)
+                if (detection != null && !detection.IsConflict)
                 {
                     Cv2.Rectangle(image, detection.Bounds, new Scalar(0, 220, 0), 2);
                     Cv2.PutText(image, $"{detection.Sign} match {detection.Match:P0}",

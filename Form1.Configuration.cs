@@ -39,7 +39,7 @@ public partial class Form1
         trkPwmSpeed.Maximum = configuration.Motor.PwmMaxPercent;
         desiredSpeedPercent = configuration.Motor.PwmPercent;
         lblPwmTitle.Text = $"Tốc độ động cơ (PWM): {trkPwmSpeed.Value}%";
-        cameraGate = new SignStabilityGate(configuration.Recognition.StableFrames, configuration.Recognition.StableDurationMs);
+        cameraGate = new SignStabilityGate(configuration.Recognition.StableFrames, configuration.Recognition.StableDurationMs, configuration.Recognition.MissingDetectionGraceMs);
     }
 
     private void SaveApplicationConfiguration()

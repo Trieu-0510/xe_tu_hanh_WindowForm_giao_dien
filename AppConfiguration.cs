@@ -23,6 +23,7 @@ public sealed class AppConfiguration
         Range(Connection.RecoveryAttempts, 1, 5, "connection.recovery_attempts");
         Range(Connection.RecoveryBackoffMs, 50, 1000, "connection.recovery_backoff_ms");
         ValidateCameraAndMotor();
+        Range(Recognition.MissingDetectionGraceMs, 0, 300, "recognition.missing_detection_grace_ms");
         Range(Recognition.StableFrames, 3, 30, "recognition.stable_frames");
         Range(Recognition.StableDurationMs, 200, 2000, "recognition.stable_duration_ms");
     }
@@ -76,4 +77,5 @@ public sealed class RecognitionConfiguration
 {
     public int StableFrames { get; set; } = 3;
     public int StableDurationMs { get; set; } = 200;
+    public int MissingDetectionGraceMs { get; set; } = 250;
 }

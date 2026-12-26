@@ -7,17 +7,23 @@ using CvSize = OpenCvSharp.Size;
 
 namespace XeTuHanh4WD_Nhom12;
 
-public sealed record SignDetection(string Sign, double Match, Rect Bounds);
+public sealed record SignDetection(string Sign, double Match, Rect Bounds, bool IsConflict = false);
 
 // Classical vision for the five demonstration signs; Match is not an AI probability.
 public sealed class TrafficSignDetector : IDisposable
 {
+    private readonly YoloSignDetector? yoloDetector;
     private readonly List<(string Sign, Mat Mask)> templates = new();
     private readonly Mat octagon;
     private readonly List<Mat> nonArrowTemplates = new();
 
+    public bool UsingAiModel => yoloDetector?.IsLoaded == true;
+
     public TrafficSignDetector()
     {
+        var ai = new YoloSignDetector();
+        if (ai.IsLoaded) yoloDetector = ai;
+        else ai.Dispose();
         foreach (string sign in new[] { "FORWARD", "BACK", "LEFT", "RIGHT" })
         {
             using Mat symbol = DrawSymbol(sign);
@@ -46,6 +52,7 @@ public sealed class TrafficSignDetector : IDisposable
     =============================*/
     public SignDetection? Detect(Mat frame)
     {
+        if (yoloDetector != null) return yoloDetector.Detect(frame);
         if (frame.Empty() || frame.Channels() != 3) return null;
         using var hsv = new Mat();
         Cv2.CvtColor(frame, hsv, ColorConversionCodes.BGR2HSV);
@@ -67,7 +74,7 @@ public sealed class TrafficSignDetector : IDisposable
             SignDetection? arrow = DetectArrow(hsv, contour);
             if (arrow != null) arrows.Add(arrow);
         }
-        if (arrows.Select(a => a.Sign).Distinct().Count() > 1) return null;
+        if (arrows.Select(a => a.Sign).Distinct().Count() > 1) return new SignDetection("CONFLICT", 0, default, true);
         return arrows.OrderByDescending(a => a.Match).FirstOrDefault();
     }
 
@@ -215,6 +222,7 @@ public sealed class TrafficSignDetector : IDisposable
     }
     public void Dispose()
     {
+        yoloDetector?.Dispose();
         foreach (var template in templates) template.Mask.Dispose();
         foreach (Mat template in nonArrowTemplates) template.Dispose();
         octagon.Dispose();
@@ -224,26 +232,41 @@ public sealed class TrafficSignDetector : IDisposable
 public sealed class SignStabilityGate
 {
     private readonly int minimumFrames;
-    private readonly TimeSpan minimumDuration;
-    public SignStabilityGate(int minimumFrames = 3, int minimumDurationMs = 200)
+    private readonly TimeSpan minimumDuration, missingGrace;
+    private string? candidate, accepted;
+    private int frames;
+    private DateTime first, lastAccepted;
+
+    public SignStabilityGate(int minimumFrames = 3, int minimumDurationMs = 200, int missingDetectionGraceMs = 250)
     {
         if (minimumFrames < 3 || minimumDurationMs < 200) throw new ArgumentOutOfRangeException(nameof(minimumFrames));
+        if (missingDetectionGraceMs < 0 || missingDetectionGraceMs > 300) throw new ArgumentOutOfRangeException(nameof(missingDetectionGraceMs));
         this.minimumFrames = minimumFrames;
         minimumDuration = TimeSpan.FromMilliseconds(minimumDurationMs);
+        missingGrace = TimeSpan.FromMilliseconds(missingDetectionGraceMs);
     }
-    private string? candidate;
-    private int frames;
-    private DateTime first;
-    public void Reset() { candidate = null; frames = 0; }
+
+    public void Reset() { candidate = accepted = null; frames = 0; }
+
     /*===========================
-      Chờ nhiều khung ổn định cho hướng đi; STOP được xử lý ngay
+      Giữ hướng đã xác nhận qua mất nhận diện ngắn; không giữ qua STOP hoặc hướng mâu thuẫn
     =============================*/
     public string? Observe(string? sign, DateTime timestamp)
     {
-        if (sign == null) { Reset(); return null; }
         if (sign == "STOP") { Reset(); return sign; }
+        if (sign == null)
+        {
+            if (accepted != null && timestamp >= lastAccepted && timestamp - lastAccepted <= missingGrace) return accepted;
+            Reset();
+            return null;
+        }
+        if (sign == accepted) { lastAccepted = timestamp; return accepted; }
+        if (accepted != null) Reset();
         if (sign != candidate) { candidate = sign; frames = 0; first = timestamp; }
         frames++;
-        return frames >= minimumFrames && timestamp - first >= minimumDuration ? sign : null;
+        if (frames < minimumFrames || timestamp - first < minimumDuration) return null;
+        accepted = sign;
+        lastAccepted = timestamp;
+        return accepted;
     }
 }

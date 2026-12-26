@@ -15,6 +15,7 @@ public partial class Form1
     private int cameraIndex;
     private DateTime cameraStartedUtc, lastCameraTick;
     private DateTime cameraAutoNotBeforeUtc;
+    private long cameraAutoPermissionVersion;
 
     /*===========================
       Gắn webcam vào khung ảnh hiện có và đọc chỉ số camera đã cấu hình
@@ -33,6 +34,9 @@ public partial class Form1
     protected override async void OnShown(EventArgs e)
     {
         base.OnShown(e);
+        AppendLog(File.Exists(YoloSignDetector.DefaultModelPath)
+            ? "AI nhận diện: Đã nạp mô hình YOLOv8 ONNX (models/best.onnx)."
+            : "AI nhận diện: Chưa có models/best.onnx (đang dùng bộ dự phòng OpenCV). Hãy train theo ai_training/README_AI.md.");
         AppendLog("Webcam chạy cục bộ. F6 bật/tắt, F7 đổi camera; AUTO chỉ nhận biển từ hình thật.");
         await ToggleCameraAsync();
     }
@@ -116,7 +120,7 @@ public partial class Form1
         previous?.Dispose();
         lblCamStatus.Text = $"● Webcam {cameraIndex} trực tiếp / F7 đổi";
         SignDetection? detection = frame.Detection;
-        lblDetectedSign.Text = detection == null ? "Không có biển phù hợp" : $"Biển: {detection.Sign} (khớp {detection.Match:P0})";
+        lblDetectedSign.Text = detection?.IsConflict == true ? "Các biển hướng mâu thuẫn — dừng" : detection == null ? "Không có biển phù hợp" : $"Biển: {detection.Sign} (khớp {detection.Match:P0})";
         string? stable = ObserveCameraSign(detection, frame.CapturedUtc);
         if (!isAutoMode) return;
         if (!httpConnected) { lblRobotAction.Text = "AUTO: chờ kết nối ESP32"; return; }
@@ -147,6 +151,7 @@ public partial class Form1
     =============================*/
     private void ArmSelectedCameraAuto()
     {
+        cameraAutoPermissionVersion++;
         cameraGate.Reset();
         cameraAutoNotBeforeUtc = DateTime.UtcNow;
         cameraAutoArmed = isAutoMode && httpConnected && !closing;
@@ -155,8 +160,20 @@ public partial class Form1
         if (cameraAutoArmed) AppendLog("AUTO sẵn sàng: nhận lại biển mới rồi mới chạy.");
     }
 
+    /*===========================
+      Chỉ tiếp tục AUTO sau gián đoạn nếu người dùng chưa dừng/đổi chế độ/mất focus trong lúc phục hồi
+    =============================*/
+    private bool ResumeCameraAutoAfterRecovery(bool previouslyArmed, long expectedVersion, bool hasFocus)
+    {
+        if (!previouslyArmed || expectedVersion != cameraAutoPermissionVersion || !isAutoMode ||
+            !httpConnected || closing || cameraFaulted || !hasFocus) return false;
+        ArmSelectedCameraAuto();
+        return cameraAutoArmed;
+    }
+
     private string? ObserveCameraSign(SignDetection? detection, DateTime capturedUtc)
     {
+        if (detection?.IsConflict == true) { cameraGate.Reset(); return null; }
         if (capturedUtc <= cameraAutoNotBeforeUtc) { cameraGate.Reset(); return null; }
         return cameraGate.Observe(detection?.Sign, capturedUtc);
     }
@@ -165,6 +182,7 @@ public partial class Form1
     =============================*/
     private void DisarmCameraAuto()
     {
+        cameraAutoPermissionVersion++;
         cameraAutoArmed = false;
         cameraGate.Reset();
         if (isAutoMode) lblRobotAction.Text = "AUTO tạm dừng: bấm AUTO để chạy";

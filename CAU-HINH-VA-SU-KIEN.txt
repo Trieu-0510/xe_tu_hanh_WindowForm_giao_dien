@@ -42,3 +42,4 @@ AppConfiguration.cs / ConfigurationStore.cs: du lieu, kiem tra va doc/ghi YAML.
 
 Khong doi bo cuc, mau sac, vi tri hay kich thuoc control. Khong sua firmware ESP32 trong thay doi nay.
 Thu vien YAML: https://www.nuget.org/packages/YamlDotNet/18.1.0
+Nhan dien: recognition.missing_detection_grace_ms = 250, gioi han 0..300 ms. Chi giu huong da xac nhan khi mat nhan dien ngan; STOP, huong doi/mau thuan va mat camera khong duoc dung dem de tiep tuc lenh cu. AUTO dang chay co the tiep tuc sau phuc hoi HTTP bang bien moi on dinh, nhung khong ghi de DUNG/MANUAL/mat focus/camera loi trong luc phuc hoi.

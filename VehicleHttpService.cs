@@ -1,8 +1,11 @@
 /*===========================
   Đóng gói giao thức HTTP và kiểm tra xác nhận từ ESP32
 =============================*/
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -43,21 +46,24 @@ public sealed class VehicleHttpService : IDisposable
     }
 
     /*===========================
-      Gửi lệnh và kiểm tra ESP32 xác nhận đúng hướng
+      Gửi lệnh và kiểm tra ESP32 xác nhận đúng hướng hoặc báo chặn vật cản
     =============================*/
-    public async Task SendCommandAsync(char command)
+    public async Task<bool> SendCommandAsync(char command)
     {
         if (!"FBLRS".Contains(command)) throw new ArgumentOutOfRangeException(nameof(command));
         if (command == 'S')
         {
             await StopAsync();
-            return;
+            return true;
         }
         using HttpResponseMessage response = await client.GetAsync($"cmd?c={command}");
         response.EnsureSuccessStatusCode();
         CommandReply? reply = await response.Content.ReadFromJsonAsync<CommandReply>();
+        if (reply?.Blocked == true && reply.Cmd == "S")
+            return false;
         if (reply?.Ok != true || reply.Cmd != command.ToString())
             throw new InvalidDataException("ESP32 không xác nhận đúng lệnh điều khiển.");
+        return true;
     }
 
     /*===========================
@@ -104,7 +110,7 @@ public sealed class VehicleHttpService : IDisposable
     {
         VehicleStatus? status = await client.GetFromJsonAsync<VehicleStatus>("api/status");
         if (status == null || string.IsNullOrEmpty(status.Cmd) || status.Cmd.Length != 1 || !"FBLRS".Contains(status.Cmd[0]) ||
-            !status.WifiConnected || status.TimeoutMs < 800 ||
+            status.TimeoutMs < 800 ||
             (status.SpeedSupported && (status.SpeedPercent == null || status.SpeedPercent < 0 || status.SpeedPercent > 100)))
             throw new InvalidDataException("Phản hồi không đúng API trạng thái ESP32.");
         return status;
@@ -112,9 +118,122 @@ public sealed class VehicleHttpService : IDisposable
 
     public void Dispose() => client.Dispose();
 
+    /*===========================
+      Quét mDNS và dải Wi-Fi hiện tại để tự tìm địa chỉ HTTP của ESP32
+    =============================*/
+    public static async Task<(string? FoundUrl, List<string> ScannedSubnets)> DiscoverAsync(int port = 80, int connectTimeoutMs = 450)
+    {
+        string[] preferredUrls = { "http://192.168.4.1/", "http://xetuhanh.local/" };
+        foreach (string preferredUrl in preferredUrls)
+            if (await VerifyEsp32StatusAsync(preferredUrl)) return (preferredUrl, new List<string>());
+
+        var scannedSubnets = new List<string>();
+        var candidates = new List<string>();
+
+        foreach (IPAddress localIp in GetActiveLocalIpv4Addresses())
+        {
+            byte[] b = localIp.GetAddressBytes();
+            string prefix = $"{b[0]}.{b[1]}.{b[2]}";
+            if (!scannedSubnets.Contains(prefix + ".0/24"))
+                scannedSubnets.Add(prefix + ".0/24");
+
+            for (int host = 1; host <= 254; host++)
+            {
+                if (host == b[3]) continue;
+                candidates.Add($"{prefix}.{host}");
+            }
+        }
+
+        // Thử song song tất cả IP mở cổng 80 trong dải mạng nội bộ
+        using var probeLimit = new SemaphoreSlim(16);
+        var probeTasks = candidates.Select(ip => ProbeTcpPortAsync(ip, port, connectTimeoutMs, probeLimit)).ToArray();
+        string?[] reachable = await Task.WhenAll(probeTasks);
+
+        var urlsToVerify = new List<string> { "http://xetuhanh.local/" };
+        foreach (string? ip in reachable)
+        {
+            if (ip != null) urlsToVerify.Add($"http://{ip}/");
+        }
+
+        foreach (string url in urlsToVerify.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (await VerifyEsp32StatusAsync(url))
+                return (url, scannedSubnets);
+        }
+
+        return (null, scannedSubnets);
+    }
+
+    private static List<IPAddress> GetActiveLocalIpv4Addresses()
+    {
+        var results = new List<(int Priority, IPAddress Address)>();
+        foreach (NetworkInterface nic in NetworkInterface.GetAllNetworkInterfaces())
+        {
+            if (nic.OperationalStatus != OperationalStatus.Up) continue;
+            if (nic.NetworkInterfaceType == NetworkInterfaceType.Loopback ||
+                nic.NetworkInterfaceType == NetworkInterfaceType.Tunnel) continue;
+
+            string desc = (nic.Name + " " + nic.Description).ToLowerInvariant();
+            if (desc.Contains("cloudflare") || desc.Contains("warp") || desc.Contains("vpn") ||
+                desc.Contains("virtual") || desc.Contains("bluetooth")) continue;
+
+            int priority = nic.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 ? 0 : 1;
+            foreach (UnicastIPAddressInformation uni in nic.GetIPProperties().UnicastAddresses)
+            {
+                if (uni.Address.AddressFamily != AddressFamily.InterNetwork) continue;
+                byte[] b = uni.Address.GetAddressBytes();
+                if (b[0] == 127 || (b[0] == 169 && b[1] == 254)) continue;
+                results.Add((priority, uni.Address));
+            }
+        }
+        return results.OrderBy(r => r.Priority).Select(r => r.Address).ToList();
+    }
+
+    private static async Task<string?> ProbeTcpPortAsync(string ip, int port, int timeoutMs, SemaphoreSlim probeLimit)
+    {
+        await probeLimit.WaitAsync();
+        try
+        {
+            using var tcp = new TcpClient();
+            using var cts = new CancellationTokenSource(timeoutMs);
+            await tcp.ConnectAsync(ip, port, cts.Token);
+            return tcp.Connected ? ip : null;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            probeLimit.Release();
+        }
+    }
+
+    private static async Task<bool> VerifyEsp32StatusAsync(string url)
+    {
+        for (int attempt = 0; attempt < 3; attempt++)
+        {
+            try
+            {
+                using var probe = new VehicleHttpService(url, requestTimeoutMs: 450);
+                VehicleStatus status = await probe.GetStatusAsync();
+                return status.TimeoutMs >= 800;
+            }
+            catch
+            {
+                if (attempt < 2) await Task.Delay(200);
+            }
+        }
+        return false;
+    }
+
+    /*===========================
+      Đọc trạng thái từ ESP32 để xác nhận kết nối
+    =============================*/
     private sealed class CommandReply
     {
         [JsonPropertyName("ok")] public bool Ok { get; init; }
+        [JsonPropertyName("blocked")] public bool Blocked { get; init; }
         [JsonPropertyName("cmd")] public string? Cmd { get; init; }
     }
 }
@@ -129,4 +248,12 @@ public sealed class VehicleStatus
     [JsonPropertyName("speedPercent")] public int? SpeedPercent { get; init; }
     [JsonPropertyName("sensorAvailable")] public bool SensorAvailable { get; init; }
     [JsonPropertyName("distanceCm")] public int? DistanceCm { get; init; }
+    [JsonPropertyName("ip")] public string? Ip { get; init; }
+    [JsonPropertyName("rssi")] public int? Rssi { get; init; }
+    [JsonPropertyName("obstacleDetected")] public bool ObstacleDetected { get; init; }
+    [JsonPropertyName("scanning")] public bool Scanning { get; init; }
+    [JsonPropertyName("servoAngle")] public int ServoAngle { get; init; }
+    [JsonPropertyName("leftDistanceCm")] public int LeftDistanceCm { get; init; } = -1;
+    [JsonPropertyName("rightDistanceCm")] public int RightDistanceCm { get; init; } = -1;
+    [JsonPropertyName("clearDirection")] public string? ClearDirection { get; init; }
 }
