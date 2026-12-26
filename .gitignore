@@ -29,3 +29,14 @@ coverage/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local Python/training output (keep signs, scripts, and models/best.onnx)
+.venv/
+__pycache__/
+*.pyc
+/ai_training/dataset/
+/ai_training/runs/
+/ai_training/runs_signs/
+/dataset/
+/runs/
+/runs_signs/

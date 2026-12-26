@@ -95,14 +95,14 @@ internal static partial class Program
             typeof(Form1), new System.ComponentModel.Design.DesigntimeLicenseContext()) as Form1 ?? throw new InvalidOperationException("Design-time creation failed"))
         {
             Check(Get<object?>(designForm, "httpTimer") == null, "Designer skips runtime HTTP initialization");
-            Check(Get<Button>(designForm, "btnForward").Bounds == new System.Drawing.Rectangle(158, 102, 90, 56), "Drive button geometry exists correctly at design time");
+            Check(Get<Button>(designForm, "btnForward").Bounds == new System.Drawing.Rectangle(160, 104, 80, 68), "Drive button geometry exists correctly at design time");
         }
         Check(typeof(Form1).Assembly.GetManifestResourceNames().Count(n => n.EndsWith(".Form1.resources")) == 1, "Exactly one primary Form1 resource is embedded");
         using var form = new Form1();
-        Check(Get<ComboBox>(form, "cmbComPorts").DropDownStyle == ComboBoxStyle.DropDown, "Existing connection box accepts ESP32 IP");
-        Check(Get<Label>(form, "lblComText").Text == "Cổng COM:", "Original interface labels preserved");
-        Check(Get<Button>(form, "btnForward").Text == "TIẾN (▲)", "Original drive button preserved");
-        Check(form.Width == 1240 && form.Height == 760, "Original form size preserved");
+        Check(Get<ComboBox>(form, "cmbComPorts").DropDownStyle == ComboBoxStyle.DropDownList && Get<ComboBox>(form, "cmbComPorts").Text == "http://192.168.4.1/", "SoftAP uses the fixed ESP32 address");
+        Check(Get<Label>(form, "lblComText").Text == "Xe qua Wi-Fi:", "Wi-Fi connection label matches current UI");
+        Check(Get<Button>(form, "btnForward").Text == "TIẾN", "Forward button matches current UI");
+        Check(form.Width == 1540 && form.Height == 940, "Current form size is preserved");
         var gate = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
         var handler = new FakeHandler { PendingForward = gate };
         Set(form, "vehicle", new VehicleHttpService("127.0.0.1", handler));
@@ -130,7 +130,7 @@ internal static partial class Program
         Invoke(form, "StartHttpPump");
         WaitUi(Get<Task>(form, "pumpTask"));
         Check(Get<char>(form, "lastSentCmd") == 'S', "ESP32 stopped state cancels local movement intent");
-        Check(Get<Label>(form, "lblDistanceValue").Text == "—", "Unavailable sensor is not displayed as fake distance");
+        Check(Get<Label>(form, "lblDistanceValue").Text == "— cm", "Unavailable sensor is not displayed as fake distance");
         handler.Reply = _ => new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
         Invoke(form, "SendMotorCommand", 'F', "test network fault");
         WaitUi(Get<Task>(form, "pumpTask"));

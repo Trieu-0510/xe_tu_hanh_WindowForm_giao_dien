@@ -32,7 +32,7 @@ internal static partial class Program
         Check(Get<char>(form, "lastSentCmd") == 'S' && !Get<bool>(form, "cameraAutoArmed"), "Recovery clears movement and keeps AUTO paused without window focus");
         Check(handler.Requests.SequenceEqual(new[] { "GET /cmd?c=F", "POST /api/stop", "GET /api/status" }), "Recovery only sends stop and status, never replays movement");
         Check(closeHeader, "HTTP requests explicitly close simple ESP32 server connections");
-        Check(Get<Button>(form, "btnConnect").Enabled && Get<Button>(form, "btnConnect").Text == "NGẮT KẾT NỐI", "Recovered connection controls are restored");
+        Check(Get<Button>(form, "btnConnect").Enabled && Get<Button>(form, "btnConnect").Text == "Ngắt kết nối", "Recovered connection controls are restored");
         WaitUi((Task)Invoke(form, "DisconnectHttpAsync")!);
 
         int stopAttempts = 0;

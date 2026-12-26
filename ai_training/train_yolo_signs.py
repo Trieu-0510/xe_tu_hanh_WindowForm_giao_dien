@@ -118,10 +118,12 @@ def train_and_export():
         epochs=35,
         imgsz=IMG_SIZE,
         batch=32,
-        project="runs_signs",
+        project=str(Path("runs_signs").resolve()),
+        fliplr=0.0,
+        flipud=0.0,
         name="yolov8n_signs",
     )
-    best = YOLO("runs_signs/yolov8n_signs/weights/best.pt")
+    best = YOLO(str(model.trainer.best))
     onnx_path = best.export(format="onnx", imgsz=IMG_SIZE, opset=12, simplify=True)
     print("Xuất model ONNX thành công:", onnx_path)
 

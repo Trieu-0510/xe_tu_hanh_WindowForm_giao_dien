@@ -1,41 +1,16 @@
-# xe_tu_hanh_WindowForm_giao_dien
+# Xe tự hành 4WD — WinForms | Nhóm 12, Đại học Bách khoa Hà Nội
 
-Ứng dụng Windows Forms của nhóm 12 dùng để điều khiển và giám sát xe ESP32 qua Wi-Fi. Ứng dụng hỗ trợ lái tay, điều chỉnh tốc độ PWM và nhận diện 5 biển báo từ webcam để điều khiển xe ở chế độ AUTO.
+Ứng dụng C# WinForms trên Windows, điều khiển ESP32 qua HTTP và nhận diện 5 biển báo bằng YOLOv8n ONNX từ webcam laptop/USB.
 
-## 1. Liên hệ với repo firmware ESP32
+Repo firmware: [xe_tu_hanh_ESP32](https://github.com/Trieu-0510/xe_tu_hanh_ESP32).
 
-Hệ thống cần hai phần chạy đồng thời:
+## 1. Kiến trúc
 
-| Thành phần | Nơi chạy | Vai trò |
-| --- | --- | --- |
-| Dự án WinForms này | Máy tính Windows | Giao diện, webcam, nhận diện biển báo và gửi lệnh |
-| [xe_tu_hanh_ESP32](https://github.com/Trieu-0510/xe_tu_hanh_ESP32) | Board ESP32 trên xe | Kết nối Wi-Fi, nhận HTTP, điều khiển L298N và tự dừng khi mất tín hiệu |
+Webcam → OpenCV DNN / YOLOv8n → WinForms (AUTO/MANUAL) → HTTP qua Wi-Fi riêng → ESP32 → L298N → động cơ. ESP32 đo HC-SR04, điều khiển servo quét vật cản và gửi trạng thái về giao diện.
 
-Luồng hoạt động: webcam trên máy tính → nhận diện trong WinForms → lệnh HTTP qua Wi-Fi → ESP32 → L298N → động cơ. Khi lái tay, nút bấm hoặc bàn phím thay cho kết quả nhận diện.
+## 2. Chạy ứng dụng
 
-Xem hướng dẫn phần cứng, cấu hình Wi-Fi và nạp firmware tại [README của repo ESP32](https://github.com/Trieu-0510/xe_tu_hanh_ESP32#readme). Phần hướng dẫn giao thức dưới đây được đối chiếu với mã WinForms và bản firmware ESP32 cục bộ; khi dùng phiên bản khác, cần kiểm tra các endpoint tương ứng.
-
-## 2. Yêu cầu
-
-- Máy tính Windows có .NET 10 SDK để biên dịch và chạy mã nguồn.
-- Visual Studio có hỗ trợ .NET 10 và phát triển ứng dụng desktop, hoặc terminal dùng lệnh `dotnet`.
-- Kết nối Internet khi khôi phục các gói NuGet lần đầu.
-- ESP32 đã nạp firmware tương thích, đấu nối L298N và cấp nguồn theo hướng dẫn firmware.
-- Máy tính và ESP32 cùng mạng Wi-Fi, cho phép các thiết bị truy cập lẫn nhau.
-- Webcam laptop hoặc USB nếu dùng nhận diện biển báo; lái tay không cần webcam.
-
-Các thư viện được khai báo trong `XETUHANHNHOM12.csproj`: OpenCvSharp4.Windows để xử lý ảnh và YamlDotNet để đọc/lưu cấu hình.
-
-## 3. Kết nối Wi-Fi của xe
-
-1. Nạp firmware ESP32 một lần bằng PlatformIO.
-2. Trên máy tính, mở danh sách Wi-Fi và chọn **XeTuHanh-Nhom12**. Mật khẩu: **xe12nhom**.
-3. Mở WinForms và bấm **Kết nối xe**. Ứng dụng tự tìm xe; không cần nhập địa chỉ IP.
-
-Xe phát Wi-Fi trực tiếp nên không cần router, Internet hay đổi cấu hình theo từng nhà. Máy tính cần ở gần xe và nối vào Wi-Fi của xe. Windows có thể tự nối lại nếu đã lưu mạng.
-## 4. Chạy ứng dụng WinForms
-
-Mở terminal tại thư mục chứa `XETUHANHNHOM12.csproj`:
+Cần Windows, .NET 10 SDK, webcam (cho AUTO), ESP32 có firmware tương thích. Cài gói NuGet khi có Internet trước khi chuyển sang Wi-Fi riêng của xe.
 
 ```powershell
 dotnet restore .\XETUHANHNHOM12.csproj
@@ -43,132 +18,79 @@ dotnet build .\XETUHANHNHOM12.csproj
 dotnet run --project .\XETUHANHNHOM12.csproj
 ```
 
-Hoặc mở `XETUHANHNHOM12.slnx` trong Visual Studio, chọn dự án C# `XETUHANHNHOM12` rồi chạy. Lệnh ghi rõ `.csproj` vì thư mục còn có file dự án VB.
+Hoặc mở `XETUHANHNHOM12.slnx` trong Visual Studio. Dự án chính là C#, không dùng VB. File `models/best.onnx` được copy cạnh EXE theo cấu hình build. Không cần Python hoặc Internet để chạy inference.
 
-Webcam được thử mở tự động khi cửa sổ xuất hiện. Nếu chỉ cần lái tay, có thể tắt bằng **F6**.
+## 3. Kết nối và điều khiển
 
-## 5. Kết nối với xe
+1. Bật ESP32; kết nối laptop vào Wi-Fi `XeTuHanh-Nhom12` (mật khẩu theo firmware, hỏi nhóm nếu cần). Wi-Fi này không có Internet.
+2. Kiểm tra `http://192.168.4.1/api/status` trả JSON.
+3. Mở ứng dụng và bấm **Kết nối xe**. Chế độ AP dùng IP cố định `192.168.4.1`.
+4. Kê bánh xe khỏi mặt đất, chọn PWM thấp nhất phù hợp, kiểm tra MANUAL và STOP trước AUTO.
 
-1. Kết nối máy tính vào Wi-Fi **XeTuHanh-Nhom12** (mật khẩu **xe12nhom**).
-2. Bấm **Kết nối xe**. WinForms tự tìm xe và kết nối; địa chỉ IP được ẩn khỏi giao diện.
-3. Khi xong, bấm **Ngắt kết nối**.
+| Chế độ | Cách sử dụng |
+|---|---|
+| MANUAL | Giữ nút hướng/phím mũi tên để chạy, nhả để dừng. SPACE hoặc nút DỪNG yêu cầu dừng ngay. |
+| AUTO | Bật camera (F6), đổi camera (F7), chọn AUTO và đưa từng biển báo rõ nét vào webcam. |
+| Test 5 biển | Hiển thị mẫu/tên biển; không gửi lệnh điều khiển thật. |
 
-Không cần nhập số IP hay chọn cổng COM. Xe tạo Wi-Fi riêng và chỉ điều khiển được khi máy tính ở trong vùng phủ sóng Wi-Fi của xe.
-## 6. Lái tay MANUAL
+| Biển | Lệnh |
+|---|---|
+| FORWARD | F — tiến |
+| BACK | B — lùi |
+| LEFT | L — trái |
+| RIGHT | R — phải |
+| STOP | S — dừng |
 
-Chọn **MANUAL (LÁI TAY)**, sau đó giữ nút hướng bằng chuột hoặc giữ phím mũi tên. Nhả nút/phím để dừng.
+YOLO nhận diện 5 lớp từ `models/best.onnx`, ảnh đầu vào 320×320. Khi model không tồn tại, chương trình vẫn có bộ nhận diện màu/hình dạng dự phòng trong `TrafficSignDetector.cs`. Chỉ số khớp là độ tin cậy của lần dự đoán hoặc điểm so khớp dự phòng, không phải độ chính xác tổng thể.
 
-| Thao tác | Lệnh gửi tới ESP32 |
-| --- | --- |
-| TIẾN / phím ↑ | F |
-| LÙI / phím ↓ | B |
-| TRÁI / phím ← | L |
-| PHẢI / phím → | R |
-| DỪNG / Space | S |
+Biển hướng phải ổn định ít nhất 3 khung hình và 200 ms. Mất nhận diện ngắn có khoảng đệm mặc định 250 ms; STOP, hướng mâu thuẫn và lỗi camera yêu cầu dừng. Mất focus, lệnh dừng và lỗi kết nối có thể hủy quyền AUTO. Khi phục hồi HTTP, chỉ tiếp tục AUTO nếu điều kiện an toàn/phân quyền vẫn phù hợp và có biển mới ổn định; không phát lại lệnh di chuyển cũ.
 
-Thanh **Tốc độ động cơ (PWM)** mặc định cho phép chọn 40–100%, ban đầu 85%. Giới hạn có thể đổi trong `config.yml`. Nếu firmware không báo hỗ trợ tốc độ, thanh chỉnh sẽ bị vô hiệu hóa khi kết nối.
+## 4. Cấu hình
 
-Khi thử lần đầu, kê bánh xe khỏi mặt đất, chọn mức tốc độ thấp và kiểm tra từng hướng. Khi cửa sổ mất focus, ứng dụng yêu cầu dừng và hủy quyền chạy AUTO.
+Sửa `config.yml` cạnh file EXE khi ứng dụng đã đóng (thư mục Debug thường là `bin/Debug/net10.0-windows/`). File ở thư mục gốc được copy lúc build. IP kết nối, PWM và camera có thể được lưu khi sử dụng ứng dụng.
 
-## 7. AUTO nhận diện biển báo qua webcam
+| Tham số | Giá trị bản Wi-Fi hiện tại |
+|---|---|
+| IP ESP32 | 192.168.4.1 |
+| Request timeout | 450 ms |
+| Heartbeat | 150 ms |
+| Poll trạng thái | 1500 ms |
+| Recovery | 3 lần, backoff 150 ms |
+| Webcam | 640×480, 15 FPS |
+| PWM | mặc định 85%, giới hạn giao diện 40–100% |
 
-1. Bật webcam bằng **F6**, hoặc bấm dòng trạng thái webcam.
-2. Nếu chọn sai camera, nhấn **F7** để chuyển lần lượt camera 0, 1, 2.
-3. Mở các mẫu trong [assets/signs](assets/signs) trên điện thoại/màn hình khác hoặc in thành thẻ.
-4. Kết nối ESP32 rồi chọn **AUTO (TỰ HÀNH)**.
-5. Đưa một biển rõ nét, đủ sáng và gần chính diện vào webcam mỗi lần.
+Giữ tổng timeout + heartbeat ≤ 750 ms; watchdog firmware hiện là 800 ms. Các thông số có thể cần điều chỉnh sau kiểm thử thực tế.
 
-| Biển | Hành động |
-| --- | --- |
-| FORWARD | Tiến |
-| BACK | Lùi |
-| LEFT | Rẽ trái |
-| RIGHT | Rẽ phải |
-| STOP | Dừng |
+## 5. HTTP và cảm biến
 
-Mặc định, biển hướng phải ổn định ít nhất **3 khung hình và 200 ms**; STOP được xử lý ngay. Khi không có biển phù hợp, nhận diện chưa ổn định hoặc ảnh không còn mới, xe được yêu cầu dừng.
+| Method | Endpoint | Ý nghĩa |
+|---|---|---|
+| GET | /api/status | Trạng thái xe và cảm biến |
+| GET | /cmd?c=F | Điều khiển F/B/L/R |
+| POST | /api/stop | Dừng, xác nhận stopped |
+| POST | /api/speed | Form percent=0..100 |
+| GET | /api/ping | Heartbeat khi xe đang chạy |
 
-Đây là nhận diện bằng màu sắc, hình dạng và so khớp mẫu trên máy tính. Điểm “khớp” trên giao diện là điểm so khớp hình dạng. Nên dùng mẫu biển đi kèm: STOP đỏ hình bát giác, mũi tên trắng trên nền xanh hình tròn. Góc nghiêng lớn, ánh sáng yếu hoặc biển quá nhỏ có thể làm nhận diện thất bại.
+ESP32 giám sát vật cản phía trước và quét trái/phải bằng servo khi có vật cản; trạng thái gồm distanceCm, sensorAvailable, obstacleDetected, scanning, leftDistanceCm, rightDistanceCm, clearDirection. Nếu dữ liệu cảm biến không sẵn sàng, giao diện hiển thị “— cm”. Không coi giá trị mô phỏng là đo thực tế; hệ thống không được kiểm định để vận hành trên đường giao thông.
 
-Các nút **Test 5 biển** chỉ xem mẫu, không phát lệnh AUTO tới xe. Camera sử dụng webcam laptop/USB, không phải luồng camera từ ESP32.
+## 6. Cấu trúc mã nguồn
 
-Nhấn Space/DỪNG, mất focus, lỗi camera hoặc ESP32 tự dừng sẽ hủy quyền chạy AUTO. Bấm lại AUTO khi muốn tiếp tục. Nếu chủ động kết nối lại khi vẫn chọn AUTO, ứng dụng sẽ chờ biển mới ổn định trước khi chạy; sau phục hồi lỗi HTTP ngắn, xe giữ dừng và cần người dùng bấm lái hoặc AUTO.
+- `Form1.cs`, `Form1.Designer.cs`: UI, nút bấm, bàn phím và logic chế độ.
+- `Form1.Http.cs`, `VehicleHttpService.cs`: HTTP, hàng đợi lệnh, heartbeat, phục hồi.
+- `Form1.Camera.cs`, `WebcamService.cs`: camera và điều kiện chạy AUTO.
+- `YoloSignDetector.cs`: inference ONNX; `TrafficSignDetector.cs`: điều phối, phương án dự phòng và ổn định kết quả.
+- `AppConfiguration.cs`, `ConfigurationStore.cs`, `Form1.Configuration.cs`: đọc/lưu YAML.
+- `ai_training/`: script train YOLO và 5 ảnh mẫu; `models/`: model dùng lúc chạy; `assets/signs/`: thẻ biển mẫu.
+- `tests/HttpControlChecks/`: kiểm thử phần mềm, HTTP, camera, an toàn.
 
-## 8. Cấu hình `config.yml`
+Handler nút trong Designer có tên riêng `Btn..._Click`; các nút lái dùng MouseDown/MouseUp/MouseCaptureChanged. Nút TÌM XE vẫn dùng tên nội bộ `BtnRefreshCom_Click` vì tương thích code hiện tại, không phải giao tiếp COM.
 
-Ứng dụng đọc `config.yml` **cạnh file thực thi**. Khi chạy Debug bằng `dotnet`, file thường nằm tại `bin/Debug/net10.0-windows/config.yml`. File ở thư mục mã nguồn được sao chép sang thư mục đầu ra khi build theo thiết lập dự án.
-
-Ví dụ cấu hình:
-
-```yaml
-connection:
-  esp32_url: "http://192.168.1.123/"
-  request_timeout_ms: 450
-  heartbeat_interval_ms: 250
-  status_interval_ms: 1000
-  recovery_attempts: 3
-  recovery_backoff_ms: 150
-camera:
-  index: 0
-  width: 640
-  height: 480
-  fps: 15
-  poll_interval_ms: 100
-motor:
-  pwm_min_percent: 40
-  pwm_max_percent: 100
-  pwm_percent: 85
-recognition:
-  stable_frames: 3
-  stable_duration_ms: 200
-```
-
-Đóng ứng dụng trước khi sửa file cấu hình đang sử dụng, sau đó khởi động lại. IP, PWM và chỉ số camera thay đổi từ giao diện được lưu tự động. Giữ các mốc heartbeat/timeout phù hợp với watchdog firmware; mặc định ESP32 tự dừng sau 800 ms không nhận tín hiệu.
-
-## 9. Giao thức với repo ESP32
-
-| Phương thức | Endpoint | Mục đích |
-| --- | --- | --- |
-| GET | `/api/status` | Đọc trạng thái, khả năng PWM và cảm biến |
-| GET | `/cmd?c=F` | Gửi hướng F/B/L/R |
-| POST | `/api/stop` | Dừng xe, chờ xác nhận `stopped: true` |
-| POST | `/api/speed` | Gửi form `percent=0..100` |
-| GET | `/api/ping` | Heartbeat khi xe đang có lệnh chạy |
-
-Ứng dụng kiểm tra phản hồi trước khi công nhận lệnh thành công. Trạng thái firmware phải có `cmd`, `failsafe`, `wifiConnected`, `timeoutMs`; phiên bản hỗ trợ PWM cung cấp thêm `speedSupported` và `speedPercent`. Client hiện yêu cầu `timeoutMs >= 800`.
-
-Mặc định heartbeat là 250 ms, đọc trạng thái mỗi 1000 ms và timeout một request là 450 ms. Khi lỗi mạng, ứng dụng hủy lệnh chạy và thử phục hồi bằng dừng + đọc trạng thái tối đa 3 lần; không tự phát lại lệnh di chuyển cũ.
-
-Firmware hiện chưa cung cấp cảm biến khoảng cách thực (`sensorAvailable: false`, `distanceCm: null`). Khi kết nối, giao diện hiển thị khoảng cách là “—”; không coi thanh mô phỏng khoảng cách là dữ liệu tránh vật cản thật.
-
-## 10. Xử lý sự cố
-
-| Hiện tượng | Kiểm tra |
-| --- | --- |
-| Không kết nối được xe | Đọc lại IP trong Serial Monitor, kiểm tra cùng Wi-Fi và thử `/api/status`. |
-| Nhập URL bị từ chối | Chỉ nhập IP hoặc URL HTTP gốc, không kèm đường dẫn, query hay thông tin đăng nhập. |
-| ESP32 truy cập được nhưng ứng dụng từ chối trạng thái | Đối chiếu firmware với giao thức ở trên và nạp bản tương thích từ repo ESP32. |
-| Xe thường xuyên tự dừng | Kiểm tra Wi-Fi, độ trễ và cấu hình heartbeat so với watchdog 800 ms. |
-| Thanh PWM bị khóa | Firmware chưa báo `speedSupported: true`; cập nhật firmware hỗ trợ PWM. |
-| Không có hình webcam | Thử F6/F7, kiểm tra quyền camera của Windows và đóng ứng dụng khác đang chiếm camera. |
-| AUTO không chạy | Kiểm tra kết nối, cửa sổ có focus, quyền chạy AUTO và biển đã ổn định; bấm lại AUTO sau khi bị tạm dừng. |
-| Biển nhận diện sai hoặc không nhận | Dùng thẻ mẫu, đưa từng biển, điều chỉnh ánh sáng, khoảng cách và góc nhìn. |
-| Sửa cấu hình nhưng không có tác dụng | Kiểm tra đang sửa `config.yml` cạnh file thực thi, rồi khởi động lại. |
-
-## 11. Kiểm tra và các file chính
-
-Chạy chương trình kiểm tra tự động trên Windows có .NET 10 SDK:
+## 7. Kiểm thử và xử lý lỗi
 
 ```powershell
 dotnet run --project .\tests\HttpControlChecks\HttpControlChecks.csproj
 ```
 
-Kiểm tra phần mềm không thay thế việc thử kết nối, chiều động cơ và hành vi dừng trên xe thật.
+Bộ test có HTTP giả lập, kiểm tra giao diện, ổn định biển và cơ chế dừng. Các fixture ảnh cổ điển chỉ chạy khi bộ dự phòng hoạt động; khi ONNX được nạp, cần đánh giá YOLO riêng bằng ảnh/camera thực, không dùng kết quả fixture cổ điển làm độ chính xác YOLO.
 
-- `Form1.cs`, `Form1.Designer.cs`: giao diện và điều khiển người dùng.
-- `Form1.Http.cs`, `VehicleHttpService.cs`: kết nối, lệnh HTTP, heartbeat và phục hồi.
-- `Form1.Camera.cs`, `WebcamService.cs`: lấy và hiển thị ảnh webcam.
-- `TrafficSignDetector.cs`: nhận diện biển và kiểm tra độ ổn định.
-- `AppConfiguration.cs`, `ConfigurationStore.cs`: cấu hình và lưu YAML.
-- `assets/signs/`: mẫu biển báo.
-- `tests/HttpControlChecks/`: chương trình kiểm tra HTTP, giao diện, cấu hình và camera.
+Nếu mất kết nối, chạy `ping -t 192.168.4.1`, mở Serial Monitor firmware 115200 baud và thử /api/status. Nếu uptimeMs trở về gần 0, kiểm tra nguyên nhân ESP32 reset. Nếu chỉ lỗi khi động cơ quay, kiểm tra nguồn và nhiễu. Thử trên xe kê bánh, xác minh STOP và dừng khi mất kết nối trước khi thử di chuyển.
