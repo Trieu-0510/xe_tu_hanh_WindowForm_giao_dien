@@ -1,7 +1,7 @@
 /*===========================
   Dữ liệu config.yml và kiểm tra giới hạn trước khi đưa vào ứng dụng
 =============================*/
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public sealed class AppConfiguration
 {

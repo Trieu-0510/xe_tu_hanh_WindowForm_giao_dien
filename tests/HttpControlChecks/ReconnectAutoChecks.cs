@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
 using OpenCvSharp;
-using XeTuHanh4WD_Nhom12;
+using XeTuHanh4WD_Nhom11;
 
 internal static partial class Program
 {
@@ -17,7 +17,10 @@ internal static partial class Program
         byte[]? originalSettings = File.Exists(settingsPath) ? File.ReadAllBytes(settingsPath) : null;
         try
         {
-            Get<ComboBox>(form, "cmbComPorts").Text = server.Address;
+            var addresses = Get<ComboBox>(form, "cmbComPorts");
+            addresses.Items.Add(server.Address);
+            addresses.SelectedItem = server.Address;
+            server.RejectNextRequest();
             Invoke(form, "SetOperationMode", true);
             Check(!Get<bool>(form, "cameraAutoArmed"), "AUTO selection waits for successful HTTP connection");
             var right = new SignDetection("RIGHT", 0.97, new Rect(0, 0, 50, 50));
@@ -26,6 +29,8 @@ internal static partial class Program
                 // Pretend an old direction was selected before the disconnect.
                 Set(form, "lastSentCmd", 'F');
                 WaitUi((Task)Invoke(form, "ConnectHttpAsync")!);
+                if (cycle == 1)
+                    Check(server.Requests.Take(2).All(request => request.StartsWith("POST /api/stop ")) && server.Requests.Count >= 3, "Initial connection retries STOP after a temporary failure");
                 Check(Get<bool>(form, "httpConnected") && Get<bool>(form, "isAutoMode") && Get<bool>(form, "cameraAutoArmed"), $"AUTO remains ready after connection cycle {cycle}");
                 Check(Get<char>(form, "lastSentCmd") == 'S', $"Connection cycle {cycle} starts stopped instead of replaying direction");
                 DateTime barrier = Get<DateTime>(form, "cameraAutoNotBeforeUtc");
@@ -65,6 +70,8 @@ internal static partial class Program
         private readonly Task worker;
         public ConcurrentQueue<string> Requests { get; } = new();
         public volatile bool FailRequests;
+        private int rejectNextRequest;
+        public void RejectNextRequest() => Interlocked.Exchange(ref rejectNextRequest, 1);
         public string Address { get; }
 
         public LoopbackVehicle()
@@ -87,7 +94,7 @@ internal static partial class Program
                     if (request == null) continue;
                     Requests.Enqueue(request);
                     while (!string.IsNullOrEmpty(await reader.ReadLineAsync(cancellation.Token))) { }
-                    bool fail = FailRequests;
+                    bool fail = FailRequests || Interlocked.Exchange(ref rejectNextRequest, 0) == 1;
                     string body = request.Contains("/api/status") ? GoodStatus : "{\"stopped\":true}";
                     if (fail) body = "{\"error\":\"test_unavailable\"}";
                     byte[] bytes = Encoding.UTF8.GetBytes(body);

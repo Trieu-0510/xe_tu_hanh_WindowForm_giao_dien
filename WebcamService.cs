@@ -4,7 +4,7 @@
 using System.Drawing;
 using OpenCvSharp;
 
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public sealed record CameraFrame(Bitmap Image, SignDetection? Detection, DateTime CapturedUtc);
 
@@ -51,6 +51,7 @@ public sealed class WebcamService
             while (!cancellation.IsCancellationRequested)
             {
                 if (!camera.Read(image) || image.Empty()) throw new IOException("Mất hình webcam.");
+                if (cancellation.IsCancellationRequested) break;
                 DateTime captured = DateTime.UtcNow;
                 SignDetection? detection = detector.Detect(image);
                 if (detection != null && !detection.IsConflict)

@@ -7,6 +7,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\XETUHANHNHOM12.csproj" />
+    <ProjectReference Include="..\..\XETUHANHNHOM11.csproj" />
   </ItemGroup>
 </Project>

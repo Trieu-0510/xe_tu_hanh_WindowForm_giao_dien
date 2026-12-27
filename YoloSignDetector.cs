@@ -9,7 +9,7 @@ using OpenCvSharp;
 using OpenCvSharp.Dnn;
 using CvSize = OpenCvSharp.Size;
 
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public sealed class YoloSignDetector : IDisposable
 {
@@ -27,7 +27,8 @@ public sealed class YoloSignDetector : IDisposable
     {
         string path = modelPath ?? DefaultModelPath;
         if (!File.Exists(path)) return;
-        Net loaded = CvDnn.ReadNetFromOnnx(path);
+        Net loaded = CvDnn.ReadNetFromOnnx(path)
+            ?? throw new InvalidDataException("OpenCV could not load the ONNX model: " + path);
         loaded.SetPreferableBackend(Backend.OPENCV);
         loaded.SetPreferableTarget(Target.CPU);
         net = loaded;

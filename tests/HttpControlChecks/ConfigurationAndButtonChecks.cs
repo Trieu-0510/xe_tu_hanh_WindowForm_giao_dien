@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Reflection;
 using System.Windows.Forms;
-using XeTuHanh4WD_Nhom12;
+using XeTuHanh4WD_Nhom11;
 
 internal static partial class Program
 {
@@ -73,7 +73,7 @@ internal static partial class Program
         settings.Motor.PwmPercent = 55;
         new ConfigurationStore(ConfigurationStore.DefaultPath).Save(settings);
         using var form = new Form1();
-        Check(Get<ComboBox>(form, "cmbComPorts").Text == "http://192.168.4.1/", "SoftAP connection box uses fixed ESP32 address");
+        Check(Get<ComboBox>(form, "cmbComPorts").Text == settings.Connection.Esp32Url, "Connection box restores the saved vehicle address");
         var slider = Get<TrackBar>(form, "trkPwmSpeed");
         Check(slider.Value == 55 && slider.Minimum == 30 && slider.Maximum == 90, "PWM slider loads value and limits from YAML");
         Check(Get<System.Windows.Forms.Timer>(form, "httpTimer").Interval == 200 && Get<System.Windows.Forms.Timer>(form, "cameraTimer").Interval == 120, "HTTP and camera timers load YAML intervals");

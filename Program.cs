@@ -3,9 +3,9 @@
 =============================*/
 using System;
 using System.Windows.Forms;
-using XeTuHanh4WD_Nhom12;
+using XeTuHanh4WD_Nhom11;
 
-namespace XETUHANHNHOM12
+namespace XETUHANHNHOM11
 {
     internal static class Program
     {

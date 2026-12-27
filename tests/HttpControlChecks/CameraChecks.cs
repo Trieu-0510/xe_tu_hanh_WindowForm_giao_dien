@@ -1,11 +1,29 @@
 using OpenCvSharp;
-using XeTuHanh4WD_Nhom12;
+using XeTuHanh4WD_Nhom11;
 using CvPoint = OpenCvSharp.Point;
 
 internal static partial class Program
 {
+    private static void ManualCameraChecks()
+    {
+        using var form = new Form1();
+        Check(Get<WebcamService?>(form, "webcam") == null, "Camera starts off in MANUAL");
+        WaitUi((Task)Invoke(form, "ToggleCameraAsync", false)!);
+        WaitUi((Task)Invoke(form, "ToggleCameraAsync", true)!);
+        Check(Get<WebcamService?>(form, "webcam") == null, "Camera toggle and switch cannot open a camera in MANUAL");
+
+        Set(form, "isAutoMode", true);
+        Set(form, "webcam", new WebcamService());
+        var preview = Get<System.Windows.Forms.PictureBox>(form, "picCameraFeed");
+        preview.Image = new System.Drawing.Bitmap(2, 2);
+        Invoke(form, "BtnModeManual_Click", null, EventArgs.Empty);
+        Check(Get<WebcamService?>(form, "webcam") == null && preview.Image == null,
+            "MANUAL clears the camera and its previous preview");
+    }
+
     private static void CameraChecks()
     {
+        ManualCameraChecks();
         using var detector = new TrafficSignDetector();
         if (detector.UsingAiModel)
         {

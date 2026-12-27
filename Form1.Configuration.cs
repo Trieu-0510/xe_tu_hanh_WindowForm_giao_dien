@@ -1,7 +1,7 @@
 /*===========================
   Áp dụng config.yml vào giao diện và lưu thay đổi IP, PWM, camera
 =============================*/
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public partial class Form1
 {

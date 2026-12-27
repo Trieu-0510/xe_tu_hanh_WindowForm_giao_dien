@@ -3,7 +3,7 @@ using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
-using XeTuHanh4WD_Nhom12;
+using XeTuHanh4WD_Nhom11;
 
 internal static partial class Program
 {
@@ -99,7 +99,7 @@ internal static partial class Program
         }
         Check(typeof(Form1).Assembly.GetManifestResourceNames().Count(n => n.EndsWith(".Form1.resources")) == 1, "Exactly one primary Form1 resource is embedded");
         using var form = new Form1();
-        Check(Get<ComboBox>(form, "cmbComPorts").DropDownStyle == ComboBoxStyle.DropDownList && Get<ComboBox>(form, "cmbComPorts").Text == "http://192.168.4.1/", "SoftAP uses the fixed ESP32 address");
+        Check(Get<ComboBox>(form, "cmbComPorts").DropDownStyle == ComboBoxStyle.DropDownList && Get<ComboBox>(form, "cmbComPorts").Text == "http://xetuhanh-nhom11.local/", "Connection uses the vehicle hostname");
         Check(Get<Label>(form, "lblComText").Text == "Xe qua Wi-Fi:", "Wi-Fi connection label matches current UI");
         Check(Get<Button>(form, "btnForward").Text == "TIẾN", "Forward button matches current UI");
         Check(form.Width == 1540 && form.Height == 940, "Current form size is preserved");

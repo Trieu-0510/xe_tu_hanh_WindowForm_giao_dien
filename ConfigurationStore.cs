@@ -5,7 +5,7 @@ using System.Text;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public sealed class ConfigurationStore
 {

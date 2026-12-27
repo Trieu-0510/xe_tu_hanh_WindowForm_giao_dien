@@ -1,4 +1,4 @@
-# Xe tự hành 4WD — WinForms | Nhóm 12, Đại học Bách khoa Hà Nội
+# Xe tự hành 4WD — WinForms | Nhóm 11, Đại học Bách khoa Hà Nội
 
 Ứng dụng C# WinForms trên Windows, điều khiển ESP32 qua HTTP và nhận diện 5 biển báo bằng YOLOv8n ONNX từ webcam laptop/USB.
 
@@ -13,24 +13,24 @@ Webcam → OpenCV DNN / YOLOv8n → WinForms (AUTO/MANUAL) → HTTP qua Wi-Fi ri
 Cần Windows, .NET 10 SDK, webcam (cho AUTO), ESP32 có firmware tương thích. Cài gói NuGet khi có Internet trước khi chuyển sang Wi-Fi riêng của xe.
 
 ```powershell
-dotnet restore .\XETUHANHNHOM12.csproj
-dotnet build .\XETUHANHNHOM12.csproj
-dotnet run --project .\XETUHANHNHOM12.csproj
+dotnet restore .\XETUHANHNHOM11.csproj
+dotnet build .\XETUHANHNHOM11.csproj
+dotnet run --project .\XETUHANHNHOM11.csproj
 ```
 
-Hoặc mở `XETUHANHNHOM12.slnx` trong Visual Studio. Dự án chính là C#, không dùng VB. File `models/best.onnx` được copy cạnh EXE theo cấu hình build. Không cần Python hoặc Internet để chạy inference.
+Hoặc mở `XETUHANHNHOM11.slnx` trong Visual Studio. Dự án chính là C#, không dùng VB. File `models/best.onnx` được copy cạnh EXE theo cấu hình build. Không cần Python hoặc Internet để chạy inference.
 
 ## 3. Kết nối và điều khiển
 
-1. Bật ESP32; kết nối laptop vào Wi-Fi `XeTuHanh-Nhom12` (mật khẩu theo firmware, hỏi nhóm nếu cần). Wi-Fi này không có Internet.
-2. Kiểm tra `http://192.168.4.1/api/status` trả JSON.
-3. Mở ứng dụng và bấm **Kết nối xe**. Chế độ AP dùng IP cố định `192.168.4.1`.
+1. Khi xe chưa có mạng, nối laptop vào XeTuHanh-Nhom11, mở WinForms, bấm TÌM XE, chọn Wi-Fi và nhập mật khẩu. Chờ app báo xe đã vào mạng.
+2. Khi xe nối thành công, kết nối laptop vào cùng Wi-Fi.
+3. Mở WinForms và bấm Kết nối xe. Tên nội bộ của xe là xetuhanh-nhom11.local. Chỉ sử dụng mạng riêng đáng tin cậy.
 4. Kê bánh xe khỏi mặt đất, chọn PWM thấp nhất phù hợp, kiểm tra MANUAL và STOP trước AUTO.
 
 | Chế độ | Cách sử dụng |
 |---|---|
 | MANUAL | Giữ nút hướng/phím mũi tên để chạy, nhả để dừng. SPACE hoặc nút DỪNG yêu cầu dừng ngay. |
-| AUTO | Bật camera (F6), đổi camera (F7), chọn AUTO và đưa từng biển báo rõ nét vào webcam. |
+| AUTO | Chọn AUTO để bật webcam và nhận diện. F6 bật/tắt webcam, F7 đổi camera trong AUTO. Chuyển sang MANUAL sẽ tắt webcam. |
 | Test 5 biển | Hiển thị mẫu/tên biển; không gửi lệnh điều khiển thật. |
 
 | Biển | Lệnh |
@@ -51,7 +51,7 @@ Sửa `config.yml` cạnh file EXE khi ứng dụng đã đóng (thư mục Debu
 
 | Tham số | Giá trị bản Wi-Fi hiện tại |
 |---|---|
-| IP ESP32 | 192.168.4.1 |
+| Địa chỉ ESP32 | Do router cấp. App dùng địa chỉ đã lưu hoặc xetuhanh-nhom11.local |
 | Request timeout | 450 ms |
 | Heartbeat | 150 ms |
 | Poll trạng thái | 1500 ms |
@@ -80,7 +80,7 @@ ESP32 giám sát vật cản phía trước và quét trái/phải bằng servo 
 - `Form1.Camera.cs`, `WebcamService.cs`: camera và điều kiện chạy AUTO.
 - `YoloSignDetector.cs`: inference ONNX; `TrafficSignDetector.cs`: điều phối, phương án dự phòng và ổn định kết quả.
 - `AppConfiguration.cs`, `ConfigurationStore.cs`, `Form1.Configuration.cs`: đọc/lưu YAML.
-- `ai_training/`: script train YOLO và 5 ảnh mẫu; `models/`: model dùng lúc chạy; `assets/signs/`: thẻ biển mẫu.
+- `ai_training/`: 5 ảnh mẫu để thử nhận diện; `models/`: model dùng lúc chạy; `assets/signs/`: thẻ biển mẫu.
 - `tests/HttpControlChecks/`: kiểm thử phần mềm, HTTP, camera, an toàn.
 
 Handler nút trong Designer có tên riêng `Btn..._Click`; các nút lái dùng MouseDown/MouseUp/MouseCaptureChanged. Nút TÌM XE vẫn dùng tên nội bộ `BtnRefreshCom_Click` vì tương thích code hiện tại, không phải giao tiếp COM.
@@ -93,4 +93,4 @@ dotnet run --project .\tests\HttpControlChecks\HttpControlChecks.csproj
 
 Bộ test có HTTP giả lập, kiểm tra giao diện, ổn định biển và cơ chế dừng. Các fixture ảnh cổ điển chỉ chạy khi bộ dự phòng hoạt động; khi ONNX được nạp, cần đánh giá YOLO riêng bằng ảnh/camera thực, không dùng kết quả fixture cổ điển làm độ chính xác YOLO.
 
-Nếu mất kết nối, chạy `ping -t 192.168.4.1`, mở Serial Monitor firmware 115200 baud và thử /api/status. Nếu uptimeMs trở về gần 0, kiểm tra nguyên nhân ESP32 reset. Nếu chỉ lỗi khi động cơ quay, kiểm tra nguồn và nhiễu. Thử trên xe kê bánh, xác minh STOP và dừng khi mất kết nối trước khi thử di chuyển.
+Nếu mất kết nối, chạy `ping -t xetuhanh-nhom11.local`, mở Serial Monitor firmware 115200 baud và thử /api/status. Nếu uptimeMs trở về gần 0, kiểm tra nguyên nhân ESP32 reset. Nếu chỉ lỗi khi động cơ quay, kiểm tra nguồn và nhiễu. Thử trên xe kê bánh, xác minh STOP và dừng khi mất kết nối trước khi thử di chuyển.

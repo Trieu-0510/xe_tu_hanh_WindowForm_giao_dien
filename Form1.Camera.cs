@@ -4,14 +4,15 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public partial class Form1
 {
     private WebcamService? webcam;
     private System.Windows.Forms.Timer? cameraTimer;
     private SignStabilityGate cameraGate = new();
-    private bool cameraAutoArmed, cameraSwitching, cameraFaulted;
+    private bool cameraAutoArmed, cameraFaulted;
+    private readonly SemaphoreSlim cameraTransition = new(1);
     private int cameraIndex;
     private DateTime cameraStartedUtc, lastCameraTick;
     private DateTime cameraAutoNotBeforeUtc;
@@ -23,7 +24,7 @@ public partial class Form1
     private void InitializeCameraView()
     {
         picCameraFeed.SizeMode = PictureBoxSizeMode.Zoom;
-        lblCamStatus.Text = "● Webcam: chờ mở / F6 bật tắt";
+        lblCamStatus.Text = "● Webcam đã tắt / chọn AUTO";
         lblCamStatus.Click += CameraStatus_Click;
         lblDetectedSign.Text = "Chưa nhận diện biển báo";
         cameraTimer = new System.Windows.Forms.Timer(components) { Interval = configuration.Camera.PollIntervalMs };
@@ -31,57 +32,73 @@ public partial class Form1
         cameraIndex = configuration.Camera.Index;
     }
 
-    protected override async void OnShown(EventArgs e)
+    protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
         AppendLog(File.Exists(YoloSignDetector.DefaultModelPath)
-            ? "AI nhận diện: Đã nạp mô hình YOLOv8 ONNX (models/best.onnx)."
-            : "AI nhận diện: Chưa có models/best.onnx (đang dùng bộ dự phòng OpenCV). Hãy train theo ai_training/README_AI.md.");
-        AppendLog("Webcam chạy cục bộ. F6 bật/tắt, F7 đổi camera; AUTO chỉ nhận biển từ hình thật.");
-        await ToggleCameraAsync();
+            ? "AI nhận diện: Có mô hình YOLOv8 ONNX (models/best.onnx)."
+            : "AI nhận diện: Chưa có models/best.onnx (đang dùng bộ dự phòng OpenCV).");
+        AppendLog("Chọn AUTO để bật webcam và nhận diện biển báo. F6 bật/tắt hoặc F7 đổi camera trong AUTO.");
     }
 
     /*===========================
       Chuyển camera có kiểm soát; hủy AUTO trước khi đổi nguồn ảnh
     =============================*/
-    private async void CameraStatus_Click(object? sender, EventArgs e) => await ToggleCameraAsync();
-
-    private async Task ToggleCameraAsync(bool nextCamera = false)
+    private async void CameraStatus_Click(object? sender, EventArgs e)
     {
-        if (cameraSwitching || closing) return;
-        cameraSwitching = true;
+        if (isAutoMode) await ToggleCameraAsync();
+    }
+
+    private Task ToggleCameraAsync(bool nextCamera = false) =>
+        UpdateCameraAsync(toggle: !nextCamera, nextCamera: nextCamera);
+
+    private async Task UpdateCameraAsync(bool toggle = false, bool nextCamera = false)
+    {
+        await cameraTransition.WaitAsync();
         try
         {
-            bool wasRunning = webcam != null && webcam.Error == null && !cameraFaulted;
-            await StopCameraAsync();
-            if (closing || (wasRunning && !nextCamera)) return;
+            if (closing || !isAutoMode)
+            {
+                await StopCameraAsync();
+                return;
+            }
+
+            bool running = webcam != null && webcam.Error == null && !cameraFaulted;
+            if (running && !toggle && !nextCamera) return;
+            if (webcam != null) await StopCameraAsync(disarmAuto: toggle || nextCamera);
+            if (closing || !isAutoMode || (running && toggle)) return;
+
             if (nextCamera)
             {
                 cameraIndex = (cameraIndex + 1) % 3;
                 configuration.Camera.Index = cameraIndex;
                 SaveApplicationConfiguration();
             }
+
             cameraFaulted = false;
-            webcam = new WebcamService(configuration.Camera);
             cameraStartedUtc = lastCameraTick = DateTime.UtcNow;
+            webcam = new WebcamService(configuration.Camera);
             webcam.Start(cameraIndex);
             cameraTimer!.Start();
             lblCamStatus.Text = $"● Đang mở webcam {cameraIndex}...";
         }
         catch (Exception ex) { CameraUnavailable(ex.Message); }
-        finally { cameraSwitching = false; }
+        finally { cameraTransition.Release(); }
     }
 
-    private async Task StopCameraAsync()
+    private async Task StopCameraAsync(bool disarmAuto = true)
     {
         cameraTimer?.Stop();
-        DisarmCameraAuto();
+        if (disarmAuto) DisarmCameraAuto();
         if (isAutoMode && lastSentCmd != 'S') SendMotorCommand('S', "Tắt camera -> Dừng xe");
-        if (webcam != null) { await webcam.StopAsync(); webcam = null; }
+        WebcamService? previousCamera = webcam;
+        webcam = null;
         Image? previous = picCameraFeed.Image;
         picCameraFeed.Image = null;
         previous?.Dispose();
-        lblCamStatus.Text = "● Webcam đã tắt / F6 bật";
+        lblCamStatus.Text = isAutoMode ? "● Webcam đã tắt / F6 bật" : "● Webcam đã tắt / chọn AUTO";
+        lblDetectedSign.Text = "Chưa nhận diện biển báo";
+        if (previousCamera != null) await previousCamera.StopAsync();
     }
 
     /*===========================
@@ -89,7 +106,7 @@ public partial class Form1
     =============================*/
     private void CameraTimer_Tick(object? sender, EventArgs e)
     {
-        if (closing || webcam == null) return;
+        if (closing || !isAutoMode || webcam == null) return;
         DateTime now = DateTime.UtcNow;
         if ((now - lastCameraTick).TotalMilliseconds > 750 && cameraAutoArmed)
         {

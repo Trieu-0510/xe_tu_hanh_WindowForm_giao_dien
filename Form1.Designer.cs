@@ -5,7 +5,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XeTuHanh4WD_Nhom12
+namespace XeTuHanh4WD_Nhom11
 {
     partial class Form1
     {
@@ -143,7 +143,7 @@ namespace XeTuHanh4WD_Nhom12
             this.lblTitle.Location = new Point(118, 10);
             this.lblTitle.AutoSize = true;
 
-            this.lblSubtitle.Text = "Nhóm 12 · Nguyễn Việt Đức · Trần Quốc Triều · Trần Đức Hạnh";
+            this.lblSubtitle.Text = "Nhóm 11 · Nguyễn Việt Đức · Trần Quốc Triều · Trần Đức Hạnh";
             this.lblSubtitle.ForeColor = Color.FromArgb(71, 85, 105);
             this.lblSubtitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             this.lblSubtitle.Location = new Point(120, 52);
@@ -349,7 +349,7 @@ namespace XeTuHanh4WD_Nhom12
             this.lblUltraHeader.Size = new Size(370, 28);
             this.lblUltraHeader.TextAlign = ContentAlignment.MiddleCenter;
 
-            this.lblDistanceValue.Text = "35 cm";
+            this.lblDistanceValue.Text = "— cm";
             this.lblDistanceValue.ForeColor = Color.FromArgb(21, 128, 61);
             this.lblDistanceValue.Font = new Font("Segoe UI", 58F, FontStyle.Bold);
             this.lblDistanceValue.Location = new Point(16, 48);
@@ -359,7 +359,7 @@ namespace XeTuHanh4WD_Nhom12
 
 
 
-            this.lblSafetyNote.Text = "An toàn: Cách xe ≤ 10cm sẽ tự động DỪNG KHẨN CẤP!";
+            this.lblSafetyNote.Text = "Chờ số đo khoảng cách từ ESP32.";
             this.lblSafetyNote.Location = new Point(20, 164);
             this.lblSafetyNote.Size = new Size(362, 62);
             this.lblSafetyNote.BackColor = Color.FromArgb(220, 252, 231);

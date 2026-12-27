@@ -5,7 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 
-namespace XeTuHanh4WD_Nhom12;
+namespace XeTuHanh4WD_Nhom11;
 
 public partial class Form1
 {
@@ -23,16 +23,20 @@ public partial class Form1
     private DateTime nextStatusUtc;
     private static readonly string AddressFile = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "XeTuHanhNhom12", "esp32-address.txt");
+        "XeTuHanhNhom11", "esp32-address.txt");
 
     // Dùng các control hiện có; không thay đổi Designer hoặc bố cục.
     private void InitializeHttpControl()
     {
         lblComText.Text = "Xe qua Wi-Fi:";
         cmbComPorts.Visible = false;
-        if (!cmbComPorts.Items.Contains("http://192.168.4.1/"))
-            cmbComPorts.Items.Add("http://192.168.4.1/");
-        cmbComPorts.Text = "http://192.168.4.1/";
+        if (!cmbComPorts.Items.Contains("http://xetuhanh-nhom11.local/"))
+            cmbComPorts.Items.Add("http://xetuhanh-nhom11.local/");
+        string saved = configuration.Connection.Esp32Url ?? "";
+        if (string.IsNullOrWhiteSpace(saved) || saved.StartsWith("http://192.168.4.1/", StringComparison.OrdinalIgnoreCase))
+            saved = "http://xetuhanh-nhom11.local/";
+        if (!cmbComPorts.Items.Contains(saved)) cmbComPorts.Items.Add(saved);
+        cmbComPorts.Text = saved;
         httpTimer = new System.Windows.Forms.Timer(components) { Interval = configuration.Connection.HeartbeatIntervalMs };
         httpTimer.Tick += HttpTimer_Tick;
     }
@@ -49,11 +53,17 @@ public partial class Form1
         if (connectionBusy || closing) return;
         connectionBusy = true;
         btnConnect.Enabled = btnRefreshCom.Enabled = cmbComPorts.Enabled = false;
-        AppendLog("Đang kiểm tra ESP32 tại 192.168.4.1...");
+        AppendLog("Đang tìm xe Nhóm 11 trên Wi-Fi hiện tại...");
         try
         {
-            (string? foundUrl, List<string> subnets) = await VehicleHttpService.DiscoverAsync(connectTimeoutMs: configuration.Connection.RequestTimeoutMs, accessPointOnly: true);
+            string? foundUrl = await VehicleHttpService.FindLanVehicleAsync(cmbComPorts.Text, configuration.Connection.RequestTimeoutMs);
             if (closing) return;
+            if (foundUrl == null && VehicleHttpService.GetVehicleNetworkAddress() != null)
+            {
+                await ConfigureVehicleWifiAsync();
+                return;
+            }
+
             if (!string.IsNullOrEmpty(foundUrl))
             {
                 SaveVehicleAddress(foundUrl);
@@ -61,8 +71,7 @@ public partial class Form1
             }
             else
             {
-                string scanned = subnets.Count > 0 ? string.Join(", ", subnets) : "chưa có mạng Wi-Fi/LAN";
-                AppendLog($"Không thấy ESP32 trên ({scanned}). Kiểm tra xe đang bật và máy tính đã kết nối Wi-Fi XeTuHanh-Nhom12.");
+                AppendLog("Chưa tìm thấy xe. Kiểm tra xe và máy tính cùng Wi-Fi. Để cài mạng cho xe, mở http://192.168.4.1/wifi khi nối Wi-Fi XeTuHanh-Nhom11.");
             }
         }
         catch (Exception ex)
@@ -80,6 +89,21 @@ public partial class Form1
         }
     }
 
+    private void AppendVehicleNetworkHint()
+    {
+        try
+        {
+            var localAddress = VehicleHttpService.GetVehicleNetworkAddress();
+            AppendLog(localAddress == null
+                ? "Kiểm tra xe và máy tính cùng một Wi-Fi. Nếu xe đang phát XeTuHanh-Nhom11, mở trang cài đặt mạng của xe."
+                : $"Máy có IP {localAddress} trong dải của xe, nhưng HTTP chưa dùng được. Mở http://xetuhanh-nhom11.local/api/status để kiểm tra.");
+        }
+        catch (System.Net.NetworkInformation.NetworkInformationException)
+        {
+            AppendLog("Không đọc được địa chỉ mạng Windows. Kiểm tra Wi-Fi XeTuHanh-Nhom11.");
+        }
+    }
+
     private async Task ToggleHttpConnectionAsync()
     {
         if (connectionBusy || closing) return;
@@ -88,20 +112,14 @@ public partial class Form1
         try
         {
             if (httpConnected) await DisconnectHttpAsync();
-            else
-            {
-                var discovery = await VehicleHttpService.DiscoverAsync(connectTimeoutMs: configuration.Connection.RequestTimeoutMs, accessPointOnly: true);
-                string? foundUrl = discovery.FoundUrl;
-                if (string.IsNullOrEmpty(foundUrl))
-                {
-                    AppendLog("Chưa tìm thấy xe. Kết nối Wi-Fi XeTuHanh-Nhom12 (mật khẩu xe12nhom) rồi thử lại.");
-                    return;
-                }
-                SaveVehicleAddress(foundUrl);
-                await ConnectHttpAsync();
-            }
+            else await ConnectHttpAsync();
         }
-        catch (Exception ex) { await DisconnectHttpAsync(); AppendLog("Lỗi kết nối HTTP: " + ex.Message); }
+        catch (Exception ex)
+        {
+            await DisconnectHttpAsync();
+            AppendLog("Lỗi kết nối HTTP: " + ex.Message);
+            AppendVehicleNetworkHint();
+        }
         finally
         {
             connectionBusy = false;
@@ -116,8 +134,7 @@ public partial class Form1
     {
         await DisconnectHttpAsync();
         vehicle = new VehicleHttpService(cmbComPorts.Text, requestTimeoutMs: configuration.Connection.RequestTimeoutMs);
-        await vehicle.StopAsync();
-        VehicleStatus status = await vehicle.GetStatusAsync();
+        VehicleStatus status = await ConfirmStoppedSessionAsync(vehicle);
         if (closing) return;
         pwmSupported = status.SpeedSupported;
         desiredSpeedPercent = trkPwmSpeed.Value;
@@ -138,6 +155,28 @@ public partial class Form1
             ? "Đã bật cảm biến HC-SR04 (≤ 10cm tự dừng) & Servo quét Trái/Phải."
             : "AUTO nhận biển từ webcam laptop/USB. Chưa có cảm biến khoảng cách thực.");
         AppendLog(pwmSupported ? "Đã bật thanh điều chỉnh PWM 40–100%." : "Firmware ESP32 cũ chưa hỗ trợ PWM. Cần nạp firmware mới để chỉnh tốc độ.");
+    }
+
+    private async Task<VehicleStatus> ConfirmStoppedSessionAsync(VehicleHttpService connection)
+    {
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                await connection.StopAsync();
+                VehicleStatus status = await connection.GetStatusAsync();
+                if (!status.WifiConnected) throw new InvalidDataException("Xe chưa vào Wi-Fi của bạn. Nối mạng XeTuHanh-Nhom11 và mở http://192.168.4.1/wifi để cài đặt.");
+                if (status.Cmd != "S")
+                    throw new InvalidDataException("ESP32 chưa xác nhận trạng thái dừng.");
+                return status;
+            }
+            catch (Exception ex) when (!closing && attempt < configuration.Connection.RecoveryAttempts &&
+                (ex is System.Net.Http.HttpRequestException || ex is TaskCanceledException))
+            {
+                await Task.Delay(configuration.Connection.RecoveryBackoffMs);
+                if (closing) throw;
+            }
+        }
     }
 
     private void SaveVehicleAddress(string address)
@@ -298,6 +337,7 @@ public partial class Form1
         try { await vehicle.StopAsync(); }
         catch (Exception ex) { AppendLog("Không xác nhận được dừng; ESP32 tự dừng sau 800 ms: " + ex.Message); }
         AppendLog("Không khôi phục được HTTP. Hãy kiểm tra Wi-Fi và kết nối lại.");
+        AppendVehicleNetworkHint();
     }
 
     /*===========================
@@ -316,6 +356,7 @@ public partial class Form1
                 {
                     await vehicle.StopAsync();
                     VehicleStatus status = await vehicle.GetStatusAsync();
+                    if (!status.WifiConnected) throw new InvalidDataException("Xe chưa vào Wi-Fi của bạn. Nối mạng XeTuHanh-Nhom11 và mở http://192.168.4.1/wifi để cài đặt.");
                     if (closing || connectionBusy) return false;
                     if (status.Cmd != "S") throw new InvalidDataException("ESP32 chưa ở trạng thái dừng sau khi khôi phục.");
                     RestoreStoppedHttpSession(status, resumeAuto, resumeVersion);
@@ -360,25 +401,32 @@ public partial class Form1
     }
     private void ApplyVehicleStatus(VehicleStatus status)
     {
-        sensorAvailable = status.SensorAvailable && status.DistanceCm.HasValue && status.DistanceCm >= 0;
+        sensorAvailable = status.SensorAvailable && HasDistanceReading(status.DistanceCm);
         if (sensorAvailable)
         {
             UpdateUltrasonicDistance(status.DistanceCm!.Value);
-            UpdateObstacleScanDisplay(status);
         }
         else
         {
-            lastServoScanning = false;
-            lastServoScanSignature = "";
+            if (!status.Scanning && !status.ObstacleDetected)
+            {
+                lastServoScanning = false;
+                lastServoScanSignature = "";
+            }
             lblDistanceValue.Text = "— cm";
             lblScanLeft.Text = "TRÁI: — cm";
             lblScanRight.Text = "PHẢI: — cm";
             lblScanResult.Text = "Không có dữ liệu cảm biến";
-            lblSafetyNote.Text = "Chưa có dữ liệu cảm biến từ ESP32. Không có tự tránh vật cản.";
+            lblSafetyNote.Text = "Chưa có số đo khoảng cách từ ESP32.";
             lblSafetyNote.BackColor = Color.FromArgb(255, 247, 237);
             lblSafetyNote.ForeColor = Color.FromArgb(146, 64, 14);
         }
+        if (sensorAvailable || status.Scanning || status.ObstacleDetected) UpdateObstacleScanDisplay(status);
     }
+
+    private static bool HasDistanceReading(int? cm) => cm is >= 0 and not 400;
+
+    private static string FormatScanDistance(int cm) => HasDistanceReading(cm) ? $"{cm} cm" : "Không có số đo";
 
     private void UpdateObstacleScanDisplay(VehicleStatus status)
     {
@@ -396,20 +444,24 @@ public partial class Form1
         }
         else if (status.ObstacleDetected && status.LeftDistanceCm >= 0 && status.RightDistanceCm >= 0)
         {
-            string dirVi = TranslateClearDirection(status.ClearDirection);
-            lblScanLeft.Text = $"TRÁI: {status.LeftDistanceCm} cm";
-            lblScanRight.Text = $"PHẢI: {status.RightDistanceCm} cm";
+            string? direction = HasDistanceReading(status.LeftDistanceCm) && HasDistanceReading(status.RightDistanceCm)
+                ? status.ClearDirection : "UNKNOWN";
+            string dirVi = TranslateClearDirection(direction);
+            string left = FormatScanDistance(status.LeftDistanceCm);
+            string right = FormatScanDistance(status.RightDistanceCm);
+            lblScanLeft.Text = $"TRÁI: {left}";
+            lblScanRight.Text = $"PHẢI: {right}";
             lblScanResult.Text = dirVi;
-            bool blockedBoth = status.ClearDirection == "BACK";
+            bool blockedBoth = direction is "BACK" or "UNKNOWN";
             lblScanResult.BackColor = blockedBoth ? Color.FromArgb(254, 226, 226) : Color.FromArgb(220, 252, 231);
             lblScanResult.ForeColor = blockedBoth ? Color.FromArgb(185, 28, 28) : Color.FromArgb(22, 101, 52);
-            lblSafetyNote.Text = $"T:{status.LeftDistanceCm}cm | P:{status.RightDistanceCm}cm -> {dirVi}";
-            lblRobotAction.Text = $"Đường đi được: {dirVi}";
+            lblSafetyNote.Text = $"T:{left} | P:{right} -> {dirVi}";
+            lblRobotAction.Text = $"Kết quả quét: {dirVi}";
             string sig = $"{status.LeftDistanceCm}:{status.RightDistanceCm}:{status.ClearDirection}";
             if (sig != lastServoScanSignature)
             {
                 lastServoScanSignature = sig;
-                AppendLog($"[SERVO] Trái: {status.LeftDistanceCm}cm | Phải: {status.RightDistanceCm}cm -> Đường đi được: {dirVi}");
+                AppendLog($"[SERVO] Trái: {left} | Phải: {right} -> Kết quả quét: {dirVi}");
             }
         }
         else if (!status.ObstacleDetected)
@@ -430,6 +482,7 @@ public partial class Form1
         "RIGHT" => "BÊN PHẢI ĐI ĐƯỢC",
         "BOTH" => "CẢ HAI BÊN ĐI ĐƯỢC",
         "BACK" => "CẢ HAI BÊN BỊ CHẮN – NÊN LÙI",
+        "UNKNOWN" => "CHƯA XÁC ĐỊNH HƯỚNG ĐI",
         "SCANNING" => "ĐANG QUÉT...",
         _ => "CHỜ"
     };
@@ -452,7 +505,7 @@ public partial class Form1
         e.Cancel = true;
         if (closing) return;
         closing = true;
-        await StopCameraAsync();
+        await UpdateCameraAsync();
         await connectionTask;
         await DisconnectHttpAsync();
         allowClose = true;

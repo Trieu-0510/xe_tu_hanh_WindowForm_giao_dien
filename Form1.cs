@@ -7,7 +7,7 @@ using System.Drawing.Drawing2D;
 using System.IO;
 using System.Windows.Forms;
 
-namespace XeTuHanh4WD_Nhom12
+namespace XeTuHanh4WD_Nhom11
 {
     public partial class Form1 : Form
     {
@@ -27,13 +27,13 @@ namespace XeTuHanh4WD_Nhom12
             InitializeHttpControl();
             InitializeCameraView();
             SetOperationMode(false);
-            AppendLog("Đã kết nối Wi-Fi XeTuHanh-Nhom12? Bấm KẾT NỐI XE để bắt đầu.");
+            AppendLog("Kết nối máy tính cùng Wi-Fi với xe, rồi bấm KẾT NỐI XE.");
 
             // Tự động nạp file logo_hust.png hoặc logo_hust.jpg nếu có trong thư mục chạy
-            if (File.Exists("logo_hust.png"))
-                picLogo.Image = Image.FromFile("logo_hust.png");
-            else if (File.Exists("logo_hust.jpg"))
-                picLogo.Image = Image.FromFile("logo_hust.jpg");
+            if (File.Exists(Path.Combine(AppContext.BaseDirectory, "logo_hust.png")))
+                picLogo.Image = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "logo_hust.png"));
+            else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "logo_hust.jpg")))
+                picLogo.Image = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "logo_hust.jpg"));
         }
 
         private void PicCameraFeed_Paint(object sender, PaintEventArgs e)
@@ -172,8 +172,8 @@ namespace XeTuHanh4WD_Nhom12
         =============================*/
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if (keyData == Keys.F6) { _ = ToggleCameraAsync(); return true; }
-            if (keyData == Keys.F7) { _ = ToggleCameraAsync(true); return true; }
+            if (keyData == Keys.F6 && isAutoMode) { _ = ToggleCameraAsync(); return true; }
+            if (keyData == Keys.F7 && isAutoMode) { _ = ToggleCameraAsync(true); return true; }
             if (keyData == Keys.Space) { DisarmCameraAuto(); SendMotorCommand('S', "Phím SPACE -> Dừng khẩn cấp"); return true; }
             if (!isAutoMode)
             {
@@ -210,7 +210,7 @@ namespace XeTuHanh4WD_Nhom12
             }
             string time = DateTime.Now.ToString("HH:mm:ss");
             rtbConsoleLog.AppendText($"[{time}] {message}\n");
-            rtbConsoleLog.ScrollToCaret();
+            if (rtbConsoleLog.Visible) rtbConsoleLog.ScrollToCaret();
         }
         private async void BtnConnect_Click(object? sender, EventArgs e)
         {
@@ -226,17 +226,21 @@ namespace XeTuHanh4WD_Nhom12
         /*===========================
           Nút AUTO: cho phép nhận biển mới từ webcam
         =============================*/
-        private void BtnModeAuto_Click(object? sender, EventArgs e)
+        private async void BtnModeAuto_Click(object? sender, EventArgs e)
         {
+            if (closing) return;
             SetOperationMode(true);
+            await UpdateCameraAsync();
         }
 
         /*===========================
           Nút MANUAL: dừng AUTO và mở các nút lái tay
         =============================*/
-        private void BtnModeManual_Click(object? sender, EventArgs e)
+        private async void BtnModeManual_Click(object? sender, EventArgs e)
         {
+            if (closing) return;
             SetOperationMode(false);
+            await UpdateCameraAsync();
         }
 
         /*===========================
