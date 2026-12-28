@@ -36,3 +36,6 @@ dotnet run --project tests/HttpControlChecks/HttpControlChecks.csproj
 ```
 
 Kiểm tra này không xác nhận độ ổn định Wi-Fi, số đo siêu âm, servo hoặc độ chính xác YOLO trên xe. Cần thử phần cứng và ảnh thực tế riêng.
+## Xoay giao diện khi thi
+
+Mở Form1.Rotation.cs để đổi góc camera, logo, chữ và thanh tốc độ. Xem ROTATION_GUIDE.md để copy mẫu. UiRotation.cs và AngledTrackBar.cs là các hàm thực hiện.

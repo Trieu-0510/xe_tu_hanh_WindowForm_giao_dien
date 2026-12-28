@@ -19,6 +19,8 @@ internal static partial class Program
             ServiceChecks().GetAwaiter().GetResult();
             Application.EnableVisualStyles();
             FormChecks();
+            ObstacleScanChecks();
+            RotationChecks();
             SpeedFormChecks();
             CameraChecks();
             ReconnectAutoChecks();
@@ -42,6 +44,41 @@ internal static partial class Program
         Console.WriteLine("PASS: " + name);
     }
 
+    private static void ObstacleScanChecks()
+    {
+        using var form = new Form1();
+        foreach (string direction in new[] { "LEFT", "RIGHT", "BOTH", "BACK", "UNKNOWN" })
+        {
+            Invoke(form, "ApplyVehicleStatus", new VehicleStatus
+            {
+                SensorAvailable = true, DistanceCm = 150, ObstacleDetected = false,
+                LeftDistanceCm = 32, RightDistanceCm = 7, ClearDirection = direction
+            });
+            Check(Get<Label>(form, "lblScanLeft").Text.Contains("32 cm") &&
+                  Get<Label>(form, "lblScanRight").Text.Contains("7 cm"),
+                  "Completed scan survives front obstacle clearing: " + direction);
+        }
+        Check(Get<Label>(form, "lblDistanceValue").Text == "150 cm", "Front distance above 100 cm is not truncated");
+        Invoke(form, "ApplyVehicleStatus", new VehicleStatus
+        {
+            SensorAvailable = true, DistanceCm = 400,
+            LeftDistanceCm = 32, RightDistanceCm = 7, ClearDirection = "LEFT"
+        });
+        Check(Get<Label>(form, "lblScanLeft").Text.Contains("32 cm"), "Missing front echo preserves completed side measurements");
+        Invoke(form, "ApplyVehicleStatus", new VehicleStatus
+        {
+            SensorAvailable = true, DistanceCm = 5, ObstacleDetected = true,
+            LeftDistanceCm = 400, RightDistanceCm = 7, ClearDirection = "LEFT"
+        });
+        Check(Get<Label>(form, "lblScanResult").Text.Contains((string)typeof(Form1).GetMethod("TranslateClearDirection", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, new object[] { "UNKNOWN" })!),
+              "Missing side echo cannot advertise a safe direction");
+        Invoke(form, "ApplyVehicleStatus", new VehicleStatus
+        {
+            SensorAvailable = true, DistanceCm = 5, Scanning = true,
+            LeftDistanceCm = 32, RightDistanceCm = -1, ClearDirection = "SCANNING"
+        });
+        Check(Get<Label>(form, "lblScanLeft").Text.Contains("32 cm"), "Left measurement is shown while right side is scanning");
+    }
     private static async Task ServiceChecks()
     {
         Check(VehicleHttpService.ParseAddress("192.168.111.50").AbsoluteUri == "http://192.168.111.50/", "IP becomes HTTP base URL");

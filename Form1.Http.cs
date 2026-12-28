@@ -408,7 +408,7 @@ public partial class Form1
         }
         else
         {
-            if (!status.Scanning && !status.ObstacleDetected)
+            if (!status.Scanning && !status.ObstacleDetected && !HasCompletedScan(status))
             {
                 lastServoScanning = false;
                 lastServoScanSignature = "";
@@ -421,8 +421,14 @@ public partial class Form1
             lblSafetyNote.BackColor = Color.FromArgb(255, 247, 237);
             lblSafetyNote.ForeColor = Color.FromArgb(146, 64, 14);
         }
-        if (sensorAvailable || status.Scanning || status.ObstacleDetected) UpdateObstacleScanDisplay(status);
+        if (sensorAvailable || status.Scanning || status.ObstacleDetected || HasCompletedScan(status))
+            UpdateObstacleScanDisplay(status);
     }
+
+    // Keep the last completed scan even after the obstacle leaves the front sensor.
+    private static bool HasCompletedScan(VehicleStatus status) =>
+        !status.Scanning && status.LeftDistanceCm >= 0 && status.RightDistanceCm >= 0 &&
+        status.ClearDirection is "LEFT" or "RIGHT" or "BOTH" or "BACK" or "UNKNOWN";
 
     private static bool HasDistanceReading(int? cm) => cm is >= 0 and not 400;
 
@@ -432,8 +438,8 @@ public partial class Form1
     {
         if (status.Scanning)
         {
-            lblScanLeft.Text = "TRÁI: Đang đo";
-            lblScanRight.Text = "PHẢI: Chờ";
+            lblScanLeft.Text = status.LeftDistanceCm >= 0 ? $"TRÁI: {FormatScanDistance(status.LeftDistanceCm)}" : "TRÁI: Đang đo";
+            lblScanRight.Text = status.LeftDistanceCm >= 0 ? "PHẢI: Đang đo" : "PHẢI: Chờ";
             lblScanResult.Text = "Servo đang quét hai phía...";
             lblScanResult.BackColor = Color.FromArgb(255, 247, 237);
             lblScanResult.ForeColor = Color.FromArgb(146, 64, 14);
@@ -442,7 +448,7 @@ public partial class Form1
             if (!lastServoScanning)
                 AppendLog($"Vật cản ≤ 10cm ({status.DistanceCm}cm)! Xe tự dừng, Servo đang quét Trái / Phải...");
         }
-        else if (status.ObstacleDetected && status.LeftDistanceCm >= 0 && status.RightDistanceCm >= 0)
+        else if (HasCompletedScan(status))
         {
             string? direction = HasDistanceReading(status.LeftDistanceCm) && HasDistanceReading(status.RightDistanceCm)
                 ? status.ClearDirection : "UNKNOWN";
@@ -451,12 +457,15 @@ public partial class Form1
             string right = FormatScanDistance(status.RightDistanceCm);
             lblScanLeft.Text = $"TRÁI: {left}";
             lblScanRight.Text = $"PHẢI: {right}";
-            lblScanResult.Text = dirVi;
+            lblScanResult.Text = $"Lần quét gần nhất: {dirVi}";
             bool blockedBoth = direction is "BACK" or "UNKNOWN";
             lblScanResult.BackColor = blockedBoth ? Color.FromArgb(254, 226, 226) : Color.FromArgb(220, 252, 231);
             lblScanResult.ForeColor = blockedBoth ? Color.FromArgb(185, 28, 28) : Color.FromArgb(22, 101, 52);
-            lblSafetyNote.Text = $"T:{left} | P:{right} -> {dirVi}";
-            lblRobotAction.Text = $"Kết quả quét: {dirVi}";
+            if (status.ObstacleDetected)
+            {
+                lblSafetyNote.Text = $"T:{left} | P:{right} -> {dirVi}";
+                lblRobotAction.Text = $"Kết quả quét: {dirVi}";
+            }
             string sig = $"{status.LeftDistanceCm}:{status.RightDistanceCm}:{status.ClearDirection}";
             if (sig != lastServoScanSignature)
             {

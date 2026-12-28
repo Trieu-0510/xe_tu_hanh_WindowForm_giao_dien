@@ -13,6 +13,9 @@
     <None Update="assets\logo_hust.jpg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="logo_hust.jpg" />
     <None Update="config.yml" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="models\best.onnx" Condition="Exists('models\best.onnx')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Update="UiRotation.cs"><SubType>Code</SubType></Compile>
+    <Compile Update="AngledTrackBar.cs"><SubType>Code</SubType></Compile>
+    <Compile Update="Form1.Rotation.cs"><SubType>Code</SubType><DependentUpon>Form1.cs</DependentUpon></Compile>
     <Compile Update="Form1.Configuration.cs"><SubType>Code</SubType><DependentUpon>Form1.cs</DependentUpon></Compile>
     <Compile Update="Form1.Camera.cs"><SubType>Code</SubType><DependentUpon>Form1.cs</DependentUpon></Compile>
     <Compile Update="Form1.Http.cs">

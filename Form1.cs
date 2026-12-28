@@ -34,6 +34,7 @@ namespace XeTuHanh4WD_Nhom11
                 picLogo.Image = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "logo_hust.png"));
             else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "logo_hust.jpg")))
                 picLogo.Image = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "logo_hust.jpg"));
+            InitializeUiRotation();
         }
 
         private void PicCameraFeed_Paint(object sender, PaintEventArgs e)
@@ -70,7 +71,7 @@ namespace XeTuHanh4WD_Nhom11
         =============================*/
         private void UpdateUltrasonicDistance(int distCm)
         {
-            currentDistance = Math.Max(0, Math.Min(100, distCm));
+            currentDistance = Math.Max(0, distCm);
             lblDistanceValue.Text = $"{currentDistance} cm";
 
             if (currentDistance <= 10)
